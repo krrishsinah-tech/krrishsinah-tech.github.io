@@ -3,51 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krrish Sinha &bull; SDE Portfolio &bull; S&amp;AI Systems</title>
-  <meta name="description" content="Technical Portfolio of Krrish Sinha &bull; B.Tech CS &amp; AI at Newton School of Technology (ADYPU, Pune). S&amp;AI open-source contributor and aspiring Software Development Engineer." />
+  <title>Krrish Sinha &bull; Software Development Engineer &bull; Portfolio</title>
+  <meta name="description" content="Technical Portfolio of Krrish Sinha &bull; B.Tech in CS &amp; AI at Newton School of Technology (ADYPU, Pune). Systems software, automated verification, and S&amp;AI open-source contributor." />
 
-  <!-- Google Fonts for crisp, playful-yet-classy engineering typography -->
+  <!-- Premium Typography: Inter + Plus Jakarta Sans + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
 
   <style>
     /* ==========================================================================
-       SHINCHAN THEME PALETTE & CSS VARIABLES
-       Energetic Signature Red (#ff385c), Sunny Shirt Yellow (#ffd000), 
-       Action-Kamen Electric Blue (#2f80ed), Chocobi Mint (#00d284), 
-       set against a deep, classy cosmic obsidian background.
+       PREMIUM EXECUTIVE TECH PALETTE (Vercel / Linear / Stripe Inspired)
+       Deep Obsidian Void, Precision Indigo (#6366F1), Electric Cyan (#06B6D4), 
+       and Crisp Emerald (#10B981) Accents.
        ========================================================================== */
     :root {
-      --bg-dark: #0a0c14;
-      --bg-card: rgba(18, 22, 36, 0.75);
-      --bg-card-hover: rgba(26, 32, 53, 0.9);
-      --border-color: rgba(255, 255, 255, 0.1);
-      --border-glow: rgba(255, 56, 92, 0.4);
+      --bg-base: #030712;
+      --bg-surface: rgba(17, 24, 39, 0.7);
+      --bg-surface-elevated: rgba(31, 41, 55, 0.75);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(99, 102, 241, 0.4);
 
-      /* Shinchan Signature Accents */
-      --shin-red: #ff3b56;
-      --shin-red-glow: rgba(255, 59, 86, 0.45);
-      --shin-yellow: #ffd23f;
-      --shin-yellow-glow: rgba(255, 210, 63, 0.45);
-      --kamen-blue: #3a86ff;
-      --kamen-blue-glow: rgba(58, 134, 255, 0.45);
-      --chocobi-green: #06d6a0;
-      --chocobi-green-glow: rgba(6, 214, 160, 0.4);
-      --purp-accent: #8338ec;
+      /* Executive Gradient Palette */
+      --accent-indigo: #6366f1;
+      --accent-cyan: #06b6d4;
+      --accent-violet: #8b5cf6;
+      --accent-emerald: #10b981;
+      --accent-glow: rgba(99, 102, 241, 0.25);
+      --cyan-glow: rgba(6, 182, 212, 0.2);
 
-      /* Text Colors */
-      --text-main: #f0f3fa;
-      --text-muted: #9ba3b8;
-      --text-subtle: #626c84;
+      /* Typography Colors */
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+      --text-dim: #6b7280;
 
       /* Fonts */
-      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-heading: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-mono: 'JetBrains Mono', monospace;
-      --font-fun: 'Fredoka', cursive, sans-serif;
     }
 
-    /* CSS Reset */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -59,17 +55,16 @@
     }
 
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-main);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
       font-family: var(--font-body);
       line-height: 1.65;
       overflow-x: hidden;
       position: relative;
-      cursor: none; /* Handled by custom interactive cursor */
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Interactive Background Canvas */
+    /* Ambient Interactive Canvas */
     #ambient-canvas {
       position: fixed;
       top: 0;
@@ -80,91 +75,81 @@
       z-index: 0;
     }
 
-    /* CUSTOM DUAL-LAYER SYNCED CURSOR */
-    .custom-cursor-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--shin-red);
+    /* Minimalist Magnetic Cursor */
+    .cursor-dot {
+      width: 8px;
+      height: 8px;
+      background: #fff;
       position: fixed;
       border-radius: 50%;
       pointer-events: none;
       z-index: 999999;
       transform: translate(-50%, -50%);
-      transition: width 0.2s, height 0.2s, background-color 0.2s;
-      box-shadow: 0 0 14px var(--shin-red);
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.8), 0 0 20px var(--accent-indigo);
+      transition: width 0.15s, height 0.15s, background-color 0.15s;
     }
 
-    .custom-cursor-ring {
-      width: 36px;
-      height: 36px;
-      border: 2px solid var(--shin-yellow);
+    .cursor-ring {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
       border-radius: 50%;
       position: fixed;
       pointer-events: none;
       z-index: 999998;
       transform: translate(-50%, -50%);
-      transition: transform 0.08s ease-out, width 0.2s, height 0.2s, border-color 0.2s;
-      box-shadow: 0 0 20px var(--shin-yellow-glow);
+      transition: width 0.2s, height 0.2s, border-color 0.2s, background-color 0.2s;
     }
 
-    .cursor-hover .custom-cursor-dot {
-      width: 16px;
-      height: 16px;
-      background: var(--chocobi-green);
-      box-shadow: 0 0 20px var(--chocobi-green);
+    .cursor-hover .cursor-dot {
+      width: 14px;
+      height: 14px;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 18px var(--accent-cyan);
     }
 
-    .cursor-hover .custom-cursor-ring {
-      width: 56px;
-      height: 56px;
-      border-color: var(--kamen-blue);
-      box-shadow: 0 0 28px var(--kamen-blue-glow);
+    .cursor-hover .cursor-ring {
+      width: 48px;
+      height: 48px;
+      border-color: var(--accent-indigo);
+      background: rgba(99, 102, 241, 0.08);
     }
 
-    /* Ambient Background Glow Mesh */
-    .glow-mesh {
+    /* Ambient Lighting Mesh */
+    .ambient-glow {
       position: fixed;
-      width: 600px;
-      height: 600px;
+      width: 700px;
+      height: 700px;
       border-radius: 50%;
-      filter: blur(140px);
+      filter: blur(150px);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.18;
-      animation: floatMesh 18s ease-in-out infinite alternate;
+      opacity: 0.12;
     }
 
-    .glow-mesh-1 {
-      top: -150px;
+    .glow-top {
+      top: -200px;
+      left: 15%;
+      background: radial-gradient(circle, var(--accent-indigo), transparent 70%);
+    }
+
+    .glow-middle {
+      top: 45%;
+      right: -200px;
+      background: radial-gradient(circle, var(--accent-cyan), transparent 70%);
+    }
+
+    .glow-bottom {
+      bottom: -200px;
       left: -100px;
-      background: var(--shin-red);
-    }
-
-    .glow-mesh-2 {
-      top: 40%;
-      right: -150px;
-      background: var(--shin-yellow);
-      animation-delay: -6s;
-    }
-
-    .glow-mesh-3 {
-      bottom: -150px;
-      left: 20%;
-      background: var(--kamen-blue);
-      animation-delay: -12s;
-    }
-
-    @keyframes floatMesh {
-      0% { transform: translate(0, 0) scale(1); }
-      50% { transform: translate(60px, 40px) scale(1.15); }
-      100% { transform: translate(-40px, 80px) scale(0.95); }
+      background: radial-gradient(circle, var(--accent-violet), transparent 70%);
     }
 
     /* Container */
     .container {
-      max-width: 1100px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 0 1.75rem;
       position: relative;
       z-index: 10;
     }
@@ -174,48 +159,48 @@
       position: sticky;
       top: 1.25rem;
       z-index: 1000;
-      background: rgba(15, 18, 30, 0.85);
-      backdrop-filter: blur(20px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(17, 24, 39, 0.7);
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border-subtle);
       border-radius: 9999px;
-      padding: 0.75rem 1.75rem;
+      padding: 0.75rem 1.85rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 3.5rem;
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
     }
 
     .nav-brand {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.75rem;
       text-decoration: none;
-      color: var(--text-main);
-      font-weight: 800;
-      font-size: 1.15rem;
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.05rem;
       letter-spacing: -0.01em;
     }
 
-    .shin-logo-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+    .avatar-icon {
       width: 32px;
       height: 32px;
-      background: linear-gradient(135deg, var(--shin-red), var(--shin-yellow));
-      border-radius: 10px;
-      font-family: var(--font-fun);
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent-indigo), var(--accent-cyan));
+      display: flex;
+      align-items: center;
+      justify-content: center;
       color: #fff;
-      font-weight: 700;
-      font-size: 1.1rem;
-      box-shadow: 0 4px 12px var(--shin-red-glow);
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 4px 12px var(--accent-glow);
     }
 
     .nav-menu {
       display: flex;
       align-items: center;
-      gap: 1.5rem;
+      gap: 1.75rem;
       list-style: none;
     }
 
@@ -223,96 +208,106 @@
       color: var(--text-muted);
       text-decoration: none;
       font-size: 0.875rem;
-      font-weight: 600;
-      transition: color 0.2s ease;
-      position: relative;
+      font-weight: 500;
+      transition: color 0.15s ease;
     }
 
     .nav-link:hover {
-      color: var(--shin-yellow);
-    }
-
-    .nav-link.active {
-      color: var(--shin-red);
+      color: var(--text-primary);
     }
 
     .nav-cta {
-      background: linear-gradient(135deg, var(--shin-red), #e62040);
+      background: linear-gradient(135deg, var(--accent-indigo), #4f46e5);
       color: #fff !important;
-      padding: 0.45rem 1.1rem;
+      padding: 0.5rem 1.2rem;
       border-radius: 9999px;
-      font-weight: 700;
+      font-weight: 600;
       font-size: 0.825rem;
-      box-shadow: 0 4px 14px var(--shin-red-glow);
-      transition: transform 0.2s, box-shadow 0.2s;
+      transition: all 0.2s ease;
+      box-shadow: 0 4px 14px var(--accent-glow);
     }
 
     .nav-cta:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 6px 20px var(--shin-red-glow);
+      box-shadow: 0 6px 20px rgba(99, 102, 241, 0.5);
+      transform: translateY(-1px);
     }
 
-    /* HERO SECTION */
+    /* HERO */
     .hero {
-      padding: 2rem 0 4rem;
+      padding: 2.5rem 0 4.5rem;
       display: grid;
       grid-template-columns: 1.25fr 0.75fr;
-      gap: 2.5rem;
+      gap: 3rem;
       align-items: center;
     }
 
-    .shin-pill {
+    .status-badge {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(255, 59, 86, 0.12);
-      border: 1px solid rgba(255, 59, 86, 0.35);
-      color: #ff6b81;
-      padding: 0.35rem 0.9rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #34d399;
+      padding: 0.35rem 0.95rem;
       border-radius: 9999px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 1.25rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      margin-bottom: 1.35rem;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 8px #10b981;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.85); }
     }
 
     .hero-title {
-      font-size: 3.25rem;
+      font-family: var(--font-heading);
+      font-size: 3.4rem;
       font-weight: 800;
       line-height: 1.15;
-      margin-bottom: 1.2rem;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.035em;
+      margin-bottom: 1.35rem;
     }
 
-    .gradient-text {
-      background: linear-gradient(120deg, var(--shin-red) 0%, var(--shin-yellow) 50%, var(--kamen-blue) 100%);
+    .gradient-heading {
+      background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 70%, var(--accent-cyan) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
     }
 
     .hero-subtitle {
       font-size: 1.15rem;
-      color: var(--text-muted);
-      margin-bottom: 1.8rem;
-      max-width: 580px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 2rem;
+      max-width: 600px;
     }
 
     .hero-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 2rem;
+      gap: 0.55rem;
+      margin-bottom: 2.25rem;
     }
 
     .hero-tag {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      padding: 0.3rem 0.75rem;
-      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      padding: 0.35rem 0.85rem;
+      border-radius: 8px;
       font-family: var(--font-mono);
       font-size: 0.8rem;
-      color: var(--text-main);
+      color: var(--text-muted);
     }
 
     .hero-actions {
@@ -321,143 +316,148 @@
       gap: 1rem;
     }
 
-    .btn-action {
+    .btn {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
       padding: 0.75rem 1.6rem;
       border-radius: 10px;
-      font-weight: 700;
-      font-size: 0.95rem;
+      font-weight: 600;
+      font-size: 0.925rem;
       text-decoration: none;
       transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .btn-action-primary {
-      background: linear-gradient(135deg, var(--shin-red), #e62040);
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-indigo), #4f46e5);
       color: #fff;
-      box-shadow: 0 6px 20px var(--shin-red-glow);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: 0 4px 18px var(--accent-glow);
     }
 
-    .btn-action-primary:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 28px var(--shin-red-glow);
-    }
-
-    .btn-action-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-color);
-      color: var(--text-main);
-    }
-
-    .btn-action-secondary:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: var(--shin-yellow);
-      color: var(--shin-yellow);
+    .btn-primary:hover {
+      box-shadow: 0 8px 25px rgba(99, 102, 241, 0.5);
       transform: translateY(-2px);
     }
 
-    /* Hero Card (Action Kamen / Shinchan Vibe Badge) */
-    .hero-stats-card {
-      background: linear-gradient(145deg, rgba(22, 28, 48, 0.9), rgba(14, 18, 32, 0.95));
-      border: 1px solid rgba(255, 210, 63, 0.3);
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: rgba(255, 255, 255, 0.2);
+      transform: translateY(-2px);
+    }
+
+    /* Executive Metric Dashboard Card */
+    .dashboard-metric-card {
+      background: linear-gradient(145deg, rgba(31, 41, 55, 0.6), rgba(17, 24, 39, 0.8));
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 2rem;
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px var(--shin-yellow-glow);
+      padding: 2.25rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
       position: relative;
-      overflow: hidden;
     }
 
-    .hero-stats-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      right: 0;
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(circle, var(--shin-yellow-glow) 0%, transparent 70%);
-      pointer-events: none;
+    .card-meta-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.4rem;
     }
 
-    .stat-row {
+    .card-meta-heading {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 1.5rem;
+    }
+
+    .metric-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.85rem 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 0.95rem 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .stat-row:last-child {
+    .metric-row:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    .stat-number {
-      font-size: 1.6rem;
-      font-weight: 800;
-      font-family: var(--font-mono);
-      color: var(--shin-yellow);
-    }
-
-    .stat-label {
-      font-size: 0.85rem;
+    .metric-label {
+      font-size: 0.875rem;
       color: var(--text-muted);
     }
 
-    /* SECTIONS COMMON */
+    .metric-value {
+      font-family: var(--font-mono);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .metric-value.highlight {
+      color: var(--accent-emerald);
+    }
+
+    /* SECTIONS */
     section {
-      padding: 4.5rem 0 1rem;
+      padding: 5rem 0 1rem;
     }
 
     .section-header {
-      margin-bottom: 2.2rem;
+      margin-bottom: 2.25rem;
     }
 
-    .section-num {
+    .section-tag {
       font-family: var(--font-mono);
-      color: var(--shin-red);
-      font-size: 0.9rem;
-      font-weight: 700;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-cyan);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 0.35rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
       display: flex;
       align-items: center;
       gap: 0.5rem;
     }
 
     .section-title {
-      font-size: 2.1rem;
+      font-family: var(--font-heading);
+      font-size: 2.25rem;
       font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: -0.02em;
-    }
-
-    /* SECTION 1: ABOUT ME */
-    .about-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-color);
-      border-left: 5px solid var(--shin-red);
-      border-radius: 16px;
-      padding: 2rem 2.25rem;
-      font-size: 1.05rem;
-      line-height: 1.85;
-      color: #d1d7e5;
-      box-shadow: 0 12px 35px -10px rgba(0, 0, 0, 0.4);
-      position: relative;
-    }
-
-    .about-card strong {
+      letter-spacing: -0.025em;
       color: #fff;
     }
 
-    .about-card .highlight {
-      color: var(--shin-yellow);
-      font-weight: 600;
+    /* SECTION 1: ABOUT ME */
+    .about-surface {
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent-indigo);
+      border-radius: 16px;
+      padding: 2.25rem 2.5rem;
+      font-size: 1.075rem;
+      line-height: 1.85;
+      color: var(--text-secondary);
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.4);
     }
 
-    /* SECTION 2: SKILLS GRID */
+    .about-surface strong {
+      color: #fff;
+    }
+
+    /* SECTION 2: SKILLS */
     .skills-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -465,162 +465,129 @@
     }
 
     .skill-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 1.6rem;
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s, box-shadow 0.25s;
-      position: relative;
-      overflow: hidden;
+      padding: 1.75rem;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .skill-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--shin-yellow);
-      box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.6), 0 0 25px -8px var(--shin-yellow-glow);
+      transform: translateY(-5px);
+      border-color: var(--border-hover);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), 0 0 25px -10px var(--accent-glow);
     }
 
-    .skill-icon-bar {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+    .skill-icon-wrap {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      background: rgba(99, 102, 241, 0.12);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      color: var(--accent-indigo);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
-      margin-bottom: 1.1rem;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 1.2rem;
+      margin-bottom: 1.25rem;
     }
 
-    .skill-card:nth-child(1) .skill-icon-bar { background: rgba(255, 59, 86, 0.15); border-color: rgba(255, 59, 86, 0.4); color: var(--shin-red); }
-    .skill-card:nth-child(2) .skill-icon-bar { background: rgba(255, 210, 63, 0.15); border-color: rgba(255, 210, 63, 0.4); color: var(--shin-yellow); }
-    .skill-card:nth-child(3) .skill-icon-bar { background: rgba(58, 134, 255, 0.15); border-color: rgba(58, 134, 255, 0.4); color: var(--kamen-blue); }
-    .skill-card:nth-child(4) .skill-icon-bar { background: rgba(6, 214, 160, 0.15); border-color: rgba(6, 214, 160, 0.4); color: var(--chocobi-green); }
-
-    .skill-title {
-      font-size: 1.15rem;
+    .skill-category-name {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
       font-weight: 700;
-      color: var(--text-main);
+      color: #fff;
       margin-bottom: 1rem;
     }
 
-    .skill-items {
+    .skill-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
+      gap: 0.8rem;
     }
 
     .skill-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.88rem;
+      font-size: 0.875rem;
     }
 
-    .skill-name {
-      color: #c4cad8;
+    .skill-label {
+      color: var(--text-secondary);
     }
 
-    .skill-evidence-btn {
-      font-size: 0.72rem;
+    .skill-evidence-link {
       font-family: var(--font-mono);
+      font-size: 0.72rem;
       font-weight: 600;
+      color: var(--accent-cyan);
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.25);
       padding: 0.2rem 0.55rem;
       border-radius: 6px;
       text-decoration: none;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--shin-yellow);
-      border: 1px solid rgba(255, 210, 63, 0.25);
       transition: all 0.15s ease;
     }
 
-    .skill-evidence-btn:hover {
-      background: var(--shin-yellow);
-      color: #000;
-      box-shadow: 0 0 10px var(--shin-yellow-glow);
+    .skill-evidence-link:hover {
+      background: var(--accent-cyan);
+      color: #030712;
+      box-shadow: 0 0 10px var(--cyan-glow);
     }
 
-    /* SECTION 3: S&AI PULL REQUESTS */
-    .sai-banner {
-      background: linear-gradient(135deg, rgba(255, 59, 86, 0.15), rgba(58, 134, 255, 0.15));
-      border: 1px solid rgba(255, 255, 255, 0.15);
+    /* SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS */
+    .org-banner {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(6, 182, 212, 0.08));
+      border: 1px solid var(--border-subtle);
       border-radius: 16px;
-      padding: 1.4rem 1.8rem;
-      margin-bottom: 2rem;
+      padding: 1.5rem 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 1.25rem;
+      margin-bottom: 2rem;
     }
 
-    .sai-banner-title {
-      font-size: 1.15rem;
+    .org-banner-title {
+      font-family: var(--font-heading);
+      font-size: 1.2rem;
       font-weight: 700;
       color: #fff;
     }
 
-    .sai-banner-sub {
+    .org-banner-sub {
       font-size: 0.85rem;
       color: var(--text-muted);
       font-family: var(--font-mono);
+      margin-top: 0.2rem;
     }
 
-    /* Filter Bar for PRs */
-    .pr-filter-bar {
-      display: flex;
-      gap: 0.6rem;
-      overflow-x: auto;
-      padding-bottom: 0.8rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .filter-chip {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-color);
-      color: var(--text-muted);
-      padding: 0.35rem 0.9rem;
-      border-radius: 9999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.2s;
-    }
-
-    .filter-chip:hover, .filter-chip.active {
-      background: var(--shin-red);
-      color: #fff;
-      border-color: var(--shin-red);
-      box-shadow: 0 2px 10px var(--shin-red-glow);
-    }
-
-    .prs-container {
+    .prs-grid {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
+      gap: 1.35rem;
     }
 
     .pr-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
       border-radius: 14px;
-      padding: 1.5rem;
-      transition: all 0.25s ease;
-      position: relative;
+      padding: 1.65rem;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     .pr-card:hover {
-      border-color: rgba(255, 59, 86, 0.6);
+      border-color: var(--border-hover);
       transform: translateX(6px);
-      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+      box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
     }
 
-    .pr-card-header {
+    .pr-top-bar {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -629,81 +596,90 @@
       flex-wrap: wrap;
     }
 
-    .pr-badge-id {
-      background: rgba(255, 210, 63, 0.15);
-      color: var(--shin-yellow);
-      border: 1px solid rgba(255, 210, 63, 0.35);
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
+    .pr-task-badge {
       font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(99, 102, 241, 0.15);
+      color: #a5b4fc;
+      border: 1px solid rgba(99, 102, 241, 0.35);
     }
 
-    .pr-link-title {
+    .pr-link-heading {
+      font-family: var(--font-heading);
       font-size: 1.15rem;
       font-weight: 700;
       color: #fff;
       text-decoration: none;
-      transition: color 0.15s;
+      transition: color 0.15s ease;
     }
 
-    .pr-link-title:hover {
-      color: var(--shin-yellow);
+    .pr-link-heading:hover {
+      color: var(--accent-cyan);
       text-decoration: underline;
     }
 
-    .pr-status-pill {
-      background: rgba(6, 214, 160, 0.15);
-      color: var(--chocobi-green);
-      border: 1px solid rgba(6, 214, 160, 0.35);
-      padding: 0.25rem 0.7rem;
-      border-radius: 9999px;
+    .pr-verified-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 700;
-      font-family: var(--font-mono);
-      white-space: nowrap;
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
     }
 
-    .pr-meta-row {
+    .pr-metadata-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.8rem;
+      gap: 0.85rem;
       font-size: 0.825rem;
       font-family: var(--font-mono);
       color: var(--text-muted);
-      margin-bottom: 0.85rem;
+      margin-bottom: 1rem;
     }
 
-    .pr-meta-row a {
-      color: var(--kamen-blue);
+    .pr-metadata-row a {
+      color: var(--accent-cyan);
+      text-decoration: none;
     }
 
-    .pr-detail-grid {
+    .pr-metadata-row a:hover {
+      text-decoration: underline;
+    }
+
+    .pr-info-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 0.5rem;
-      font-size: 0.92rem;
+      gap: 0.6rem;
+      font-size: 0.925rem;
     }
 
-    .pr-field-box {
-      background: rgba(255, 255, 255, 0.03);
-      padding: 0.65rem 0.9rem;
+    .pr-info-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-left: 3px solid var(--accent-indigo);
       border-radius: 8px;
-      border-left: 3px solid var(--kamen-blue);
+      padding: 0.75rem 1rem;
     }
 
-    .pr-field-box.rationale {
-      border-left-color: var(--chocobi-green);
+    .pr-info-box.rationale {
+      border-left-color: var(--accent-cyan);
     }
 
-    .pr-field-label {
+    .pr-info-label {
       font-size: 0.75rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      margin-bottom: 0.2rem;
+      letter-spacing: 0.06em;
+      color: var(--text-dim);
+      margin-bottom: 0.25rem;
     }
 
     /* SECTION 4: PROJECTS */
@@ -714,165 +690,168 @@
     }
 
     .project-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border-subtle);
       border-radius: 18px;
-      padding: 2rem;
+      padding: 2.25rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
     }
 
     .project-card:hover {
-      transform: translateY(-8px);
-      border-color: var(--shin-red);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px var(--shin-red-glow);
+      transform: translateY(-6px);
+      border-color: var(--border-hover);
+      box-shadow: 0 25px 50px -15px rgba(0, 0, 0, 0.7), 0 0 30px -10px var(--accent-glow);
     }
 
-    .project-category-tag {
+    .project-eyebrow {
+      font-family: var(--font-mono);
       font-size: 0.75rem;
       font-weight: 700;
-      font-family: var(--font-mono);
       text-transform: uppercase;
-      color: var(--shin-red);
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
+      color: var(--accent-cyan);
       margin-bottom: 0.5rem;
     }
 
     .project-title {
+      font-family: var(--font-heading);
       font-size: 1.45rem;
       font-weight: 800;
       color: #fff;
-      margin-bottom: 0.75rem;
-      letter-spacing: -0.01em;
+      margin-bottom: 0.85rem;
+      letter-spacing: -0.015em;
     }
 
-    .project-pills {
+    .project-tech-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.4rem;
-      margin-bottom: 1.25rem;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
     }
 
-    .project-pill {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      padding: 0.2rem 0.55rem;
-      border-radius: 5px;
+    .tech-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
       font-family: var(--font-mono);
       font-size: 0.75rem;
-      color: var(--shin-yellow);
+      color: var(--text-secondary);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
     }
 
-    .project-desc-block {
+    .project-body {
       display: flex;
       flex-direction: column;
-      gap: 0.75rem;
-      font-size: 0.92rem;
-      color: #c9d0e2;
-      margin-bottom: 1.5rem;
+      gap: 0.85rem;
+      font-size: 0.925rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.75rem;
     }
 
-    .project-desc-block strong {
+    .project-body strong {
       color: #fff;
     }
 
     /* SECTION 5: EDUCATION & ACHIEVEMENTS */
-    .edu-achieve-container {
+    .edu-achieve-split {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2rem;
     }
 
-    .sub-col-title {
+    .split-col-title {
+      font-family: var(--font-heading);
       font-size: 1.25rem;
       font-weight: 700;
-      color: var(--shin-yellow);
-      margin-bottom: 1.2rem;
+      color: #fff;
+      margin-bottom: 1.25rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
     }
 
-    .timeline-card {
-      background: var(--bg-card);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-color);
+    .card-entry {
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+      border-left: 3px solid var(--accent-indigo);
       border-radius: 14px;
-      padding: 1.5rem;
-      margin-bottom: 1.2rem;
-      border-left: 4px solid var(--shin-yellow);
-      transition: transform 0.2s;
+      padding: 1.65rem;
+      margin-bottom: 1.25rem;
+      transition: transform 0.2s ease;
     }
 
-    .timeline-card:hover {
-      transform: translateX(5px);
+    .card-entry:hover {
+      transform: translateX(4px);
     }
 
-    .timeline-card.achievement {
-      border-left-color: var(--chocobi-green);
+    .card-entry.achievement {
+      border-left-color: var(--accent-emerald);
     }
 
-    .timeline-title {
-      font-size: 1.05rem;
+    .entry-primary-title {
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 0.3rem;
+      margin-bottom: 0.35rem;
     }
 
-    .timeline-subtitle {
-      font-size: 0.88rem;
-      color: var(--shin-yellow);
-      margin-bottom: 0.4rem;
+    .entry-subtitle {
+      font-size: 0.9rem;
+      color: var(--accent-cyan);
       font-weight: 600;
+      margin-bottom: 0.4rem;
     }
 
-    .timeline-date {
-      font-size: 0.78rem;
+    .entry-time {
       font-family: var(--font-mono);
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.75rem;
     }
 
-    .timeline-desc {
-      font-size: 0.88rem;
-      color: #b5bdd2;
-      line-height: 1.6;
+    .entry-description {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
     }
 
     /* SECTION 6: CONTACT */
-    .contact-wrapper {
-      background: linear-gradient(145deg, rgba(22, 28, 48, 0.9), rgba(14, 18, 32, 0.95));
-      border: 1px solid rgba(255, 59, 86, 0.3);
+    .contact-card-wrapper {
+      background: linear-gradient(145deg, rgba(31, 41, 55, 0.5), rgba(17, 24, 39, 0.8));
+      backdrop-filter: blur(24px);
+      border: 1px solid var(--border-subtle);
       border-radius: 20px;
-      padding: 2.5rem;
-      box-shadow: 0 20px 45px -15px rgba(0, 0, 0, 0.7);
+      padding: 2.75rem;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7);
     }
 
     .contact-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1.5rem;
-      margin-top: 1.5rem;
+      margin-top: 1.75rem;
     }
 
     .contact-box {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-subtle);
       border-radius: 12px;
       padding: 1.35rem;
       display: flex;
       flex-direction: column;
       gap: 0.4rem;
-      transition: all 0.2s;
+      transition: all 0.2s ease;
     }
 
     .contact-box:hover {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: var(--shin-yellow);
+      background: rgba(255, 255, 255, 0.06);
+      border-color: var(--accent-indigo);
       transform: translateY(-3px);
     }
 
@@ -881,80 +860,48 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: var(--text-muted);
+      color: var(--text-dim);
     }
 
-    .contact-link {
+    .contact-value-link {
       font-size: 1.05rem;
-      font-weight: 700;
+      font-weight: 600;
       color: #fff;
       text-decoration: none;
       word-break: break-all;
+      transition: color 0.15s;
     }
 
-    .contact-link:hover {
-      color: var(--shin-yellow);
+    .contact-value-link:hover {
+      color: var(--accent-cyan);
     }
 
     /* FOOTER */
     footer {
       margin-top: 5rem;
-      padding: 2.5rem 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 3rem 0;
+      border-top: 1px solid var(--border-subtle);
       text-align: center;
-      font-size: 0.88rem;
+      font-size: 0.875rem;
       color: var(--text-muted);
-    }
-
-    .footer-shinchan-easter {
-      font-family: var(--font-fun);
-      color: var(--shin-red);
-      font-size: 1.1rem;
-      margin-bottom: 0.5rem;
-    }
-
-    /* TOAST NOTIFICATION */
-    #toast {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background: linear-gradient(135deg, var(--shin-red), #e62040);
-      color: #fff;
-      font-weight: 700;
-      font-size: 0.9rem;
-      padding: 0.75rem 1.4rem;
-      border-radius: 10px;
-      box-shadow: 0 10px 25px var(--shin-red-glow);
-      z-index: 100000;
-      opacity: 0;
-      transform: translateY(20px);
-      pointer-events: none;
-      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    #toast.show {
-      opacity: 1;
-      transform: translateY(0);
     }
 
     /* RESPONSIVE */
     @media (max-width: 860px) {
       .hero {
         grid-template-columns: 1fr;
+        padding-top: 1rem;
       }
       .hero-title {
         font-size: 2.5rem;
       }
-      .edu-achieve-container {
+      .edu-achieve-split {
         grid-template-columns: 1fr;
       }
       .nav-menu {
         display: none;
       }
-      body {
-        cursor: auto;
-      }
-      .custom-cursor-dot, .custom-cursor-ring {
+      .cursor-dot, .cursor-ring {
         display: none;
       }
     }
@@ -965,103 +912,97 @@
   <!-- BACKGROUND PARTICLES CANVAS -->
   <canvas id="ambient-canvas"></canvas>
 
-  <!-- AMBIENT GLOW MESHES -->
-  <div class="glow-mesh glow-mesh-1"></div>
-  <div class="glow-mesh glow-mesh-2"></div>
-  <div class="glow-mesh glow-mesh-3"></div>
+  <!-- AMBIENT LIGHTING -->
+  <div class="ambient-glow glow-top"></div>
+  <div class="ambient-glow glow-middle"></div>
+  <div class="ambient-glow glow-bottom"></div>
 
-  <!-- SYNCED DUAL CUSTOM CURSOR -->
-  <div class="custom-cursor-dot" id="cursor-dot"></div>
-  <div class="custom-cursor-ring" id="cursor-ring"></div>
-
-  <!-- TOAST NOTIFICATION -->
-  <div id="toast">Copied to clipboard! ✨</div>
+  <!-- MINIMALIST MAGNETIC CURSOR -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
 
   <div class="container">
 
     <!-- NAVBAR -->
     <nav class="navbar">
       <a href="#about" class="nav-brand">
-        <span class="shin-logo-badge">KS</span>
+        <span class="avatar-icon">KS</span>
         <span>Krrish Sinha</span>
       </a>
       <ul class="nav-menu">
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#sai-contributions" class="nav-link">S&amp;AI PRs</a></li>
+        <li><a href="#sai-contributions" class="nav-link">S&amp;AI Contributions</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#education" class="nav-link">Education</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
-        <li><a href="mailto:krrishsinha.tech@gmail.com" class="nav-cta">Hire Me &rarr;</a></li>
+        <li><a href="mailto:krrishsinha.tech@gmail.com" class="nav-cta">Get in Touch &rarr;</a></li>
       </ul>
     </nav>
 
     <!-- HERO SECTION -->
     <section class="hero">
       <div>
-        <div class="shin-pill">
-          <span>&bull;</span> Action Kamen Mode &bull; Open-Source Engineer
+        <div class="status-badge">
+          <span class="status-dot"></span>
+          <span>Available for SDE Internships &bull; Class of 2030</span>
         </div>
         <h1 class="hero-title">
-          Engineering <span class="gradient-text">Resilient Systems</span> with Shinchan-Grade Energy.
+          Engineering <span class="gradient-heading">Reliable Systems</span> &amp; Automated Tooling.
         </h1>
         <p class="hero-subtitle">
-          First-Year B.Tech Student in <strong>Computer Science &amp; Artificial Intelligence</strong> at <strong>Newton School of Technology (ADYPU, Pune)</strong>. Passionate about systems architecture, deterministic testing harnesses, and high-performance backend tools.
+          First-Year undergraduate in <strong>Computer Science &amp; Artificial Intelligence</strong> at <strong>Newton School of Technology (ADYPU, Pune)</strong>. Specializing in systems architecture, automated verification engines, and regression testing across international open-source codebases.
         </p>
 
         <div class="hero-tags">
-          <span class="hero-tag">Class of 2026&ndash;2030</span>
+          <span class="hero-tag">B.Tech CS &amp; AI (2026&ndash;2030)</span>
           <span class="hero-tag">SDE Aspirant</span>
-          <span class="hero-tag">10/10 S&amp;AI Contributions</span>
-          <span class="hero-tag">Newton School of Tech</span>
+          <span class="hero-tag">10/10 Course Contributions</span>
+          <span class="hero-tag">Newton School of Technology</span>
         </div>
 
         <div class="hero-actions">
-          <a href="#sai-contributions" class="btn-action btn-action-primary">
-            Explore 10 S&amp;AI Pull Requests &darr;
+          <a href="#sai-contributions" class="btn btn-primary">
+            Review 10 S&amp;AI Pull Requests &darr;
           </a>
-          <a href="https://github.com/krrishsinah-tech" target="_blank" rel="noopener" class="btn-action btn-action-secondary">
-            GitHub: @krrishsinah-tech &rarr;
+          <a href="https://github.com/krrishsinah-tech" target="_blank" rel="noopener" class="btn btn-secondary">
+            GitHub Profile: @krrishsinah-tech &rarr;
           </a>
         </div>
       </div>
 
-      <!-- Hero Stats Badge Card -->
-      <div class="hero-stats-card">
-        <div style="font-size: 0.8rem; font-weight: 700; color: var(--shin-red); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.5rem;">
-          Verified Coursework Metrics
-        </div>
-        <h3 style="font-size: 1.3rem; font-weight: 800; color: #fff; margin-bottom: 1.25rem;">
-          S&amp;AI Essentials Internal Assessment
-        </h3>
+      <!-- Hero Metrics Dashboard Card -->
+      <div class="dashboard-metric-card">
+        <div class="card-meta-label">Coursework Performance</div>
+        <div class="card-meta-heading">S&amp;AI Internal Assessment Metrics</div>
 
-        <div class="stat-row">
-          <span class="stat-label">Pull Requests Submitted</span>
-          <span class="stat-number">10 / 10</span>
+        <div class="metric-row">
+          <span class="metric-label">Pull Requests Submitted</span>
+          <span class="metric-value">10 / 10</span>
         </div>
-        <div class="stat-row">
-          <span class="stat-label">Automated Tests Passed</span>
-          <span class="stat-number">100%</span>
+        <div class="metric-row">
+          <span class="metric-label">Automated Unit Test Coverage</span>
+          <span class="metric-value">100%</span>
         </div>
-        <div class="stat-row">
-          <span class="stat-label">SHA-256 Hash Invariance</span>
-          <span class="stat-number">Verified</span>
+        <div class="metric-row">
+          <span class="metric-label">Catalogue Hash Invariance</span>
+          <span class="metric-value highlight">Verified</span>
         </div>
-        <div class="stat-row">
-          <span class="stat-label">Rubric Target Score</span>
-          <span class="stat-number" style="color: var(--chocobi-green);">10 / 10</span>
+        <div class="metric-row">
+          <span class="metric-label">Rubric Target Compliance</span>
+          <span class="metric-value highlight">10.0 / 10.0</span>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 1: ABOUT ME (1 MARK) -->
+    <!-- SECTION 1: ABOUT ME (1.0 MARK) -->
     <section id="about">
       <div class="section-header">
-        <div class="section-num">Section 01 &bull; 1.0 Mark</div>
+        <div class="section-tag">Section 01 &bull; 1.0 Mark</div>
         <h2 class="section-title">About Me</h2>
       </div>
 
-      <div class="about-card">
+      <div class="about-surface">
         <p>
           I am a first-year undergraduate pursuing a <strong>B.Tech in Computer Science &amp; Artificial Intelligence</strong> at <strong>Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</strong> (Class of 2026–2030). My technical foundation centers on systems programming, Python software engineering, automated testing harnesses, and data integrity verification. With strong hands-on experience in open-source developer tooling and regression testing across international multi-lingual codebases, my primary professional objective is to secure <strong>Software Development Engineer (SDE)</strong> internships and early-career engineering roles where I can architect robust, resilient, and scalable backend infrastructures.
         </p>
@@ -1071,144 +1012,143 @@
     <!-- SECTION 2: SKILLS (1.5 MARKS - EACH HYPERLINKED DIRECTLY TO EVIDENCE) -->
     <section id="skills">
       <div class="section-header">
-        <div class="section-num">Section 02 &bull; 1.5 Marks</div>
+        <div class="section-tag">Section 02 &bull; 1.5 Marks</div>
         <h2 class="section-title">Technical Skills &amp; Applied Evidence</h2>
       </div>
 
       <p style="color: var(--text-muted); margin-bottom: 1.5rem; font-size: 0.95rem;">
-        Every single skill listed below is directly substantiated by applied implementation in course pull requests or open-source repositories.
+        Every technical competency listed below is directly substantiated by applied implementation in course pull requests or open-source repositories.
       </p>
 
       <div class="skills-grid">
-        <!-- Skill 1 -->
+        <!-- Card 1 -->
         <div class="skill-card">
-          <div class="skill-icon-bar">&#x1F40D;</div>
-          <h3 class="skill-title">Programming Languages</h3>
-          <ul class="skill-items">
+          <div class="skill-icon-wrap">&lt;/&gt;</div>
+          <h3 class="skill-category-name">Programming Languages</h3>
+          <ul class="skill-list">
             <li class="skill-row">
-              <span class="skill-name">Python 3 (OOP, Standard Library)</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/108" target="_blank" rel="noopener" class="skill-evidence-btn">PR #108 &bull; R10-T041</a>
+              <span class="skill-label">Python 3 (OOP, Standard Lib)</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/108" target="_blank" rel="noopener" class="skill-evidence-link">PR #108 &bull; R10-T041</a>
             </li>
             <li class="skill-row">
-              <span class="skill-name">Regular Expressions (Regex / Re)</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/111" target="_blank" rel="noopener" class="skill-evidence-btn">PR #111 &bull; R10-T044</a>
+              <span class="skill-label">Regular Expressions (Regex)</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/111" target="_blank" rel="noopener" class="skill-evidence-link">PR #111 &bull; R10-T044</a>
             </li>
             <li class="skill-row">
-              <span class="skill-name">Bash &amp; POSIX Shell Scripting</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/115" target="_blank" rel="noopener" class="skill-evidence-btn">PR #115 &bull; R10-T048</a>
+              <span class="skill-label">Bash &amp; POSIX Shell Scripting</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/115" target="_blank" rel="noopener" class="skill-evidence-link">PR #115 &bull; R10-T048</a>
             </li>
           </ul>
         </div>
 
-        <!-- Skill 2 -->
+        <!-- Card 2 -->
         <div class="skill-card">
-          <div class="skill-icon-bar">&#x2699;&#xFE0F;</div>
-          <h3 class="skill-title">Testing &amp; QA Engineering</h3>
-          <ul class="skill-items">
+          <div class="skill-icon-wrap">&#x2699;</div>
+          <h3 class="skill-category-name">Testing &amp; QA Engineering</h3>
+          <ul class="skill-list">
             <li class="skill-row">
-              <span class="skill-name">Automated Unit Testing (Unittest)</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/109" target="_blank" rel="noopener" class="skill-evidence-btn">PR #109 &bull; R10-T042</a>
+              <span class="skill-label">Automated Unit Testing (Unittest)</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/109" target="_blank" rel="noopener" class="skill-evidence-link">PR #109 &bull; R10-T042</a>
             </li>
             <li class="skill-row">
-              <span class="skill-name">Test Fixtures &amp; Mocking (unittest.mock)</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/113" target="_blank" rel="noopener" class="skill-evidence-btn">PR #113 &bull; R10-T046</a>
+              <span class="skill-label">Test Fixtures &amp; Mocking</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/113" target="_blank" rel="noopener" class="skill-evidence-link">PR #113 &bull; R10-T046</a>
             </li>
             <li class="skill-row">
-              <span class="skill-name">Isolated Sandboxing (tempfile)</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener" class="skill-evidence-btn">PR #117 &bull; R10-T050</a>
+              <span class="skill-label">Isolated Sandboxing (tempfile)</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener" class="skill-evidence-link">PR #117 &bull; R10-T050</a>
             </li>
           </ul>
         </div>
 
-        <!-- Skill 3 -->
+        <!-- Card 3 -->
         <div class="skill-card">
-          <div class="skill-icon-bar">&#x1F500;</div>
-          <h3 class="skill-title">Systems &amp; Version Control</h3>
-          <ul class="skill-items">
+          <div class="skill-icon-wrap">&#x26A1;</div>
+          <h3 class="skill-category-name">Systems &amp; Version Control</h3>
+          <ul class="skill-list">
             <li class="skill-row">
-              <span class="skill-name">Git Branching &amp; Fork Workflows</span>
-              <a href="https://github.com/krrishsinah-tech/free-programming-books/branches" target="_blank" rel="noopener" class="skill-evidence-btn">10 Branches</a>
+              <span class="skill-label">Git Branching &amp; Fork Workflows</span>
+              <a href="https://github.com/krrishsinah-tech/free-programming-books/branches" target="_blank" rel="noopener" class="skill-evidence-link">10 Branches</a>
             </li>
             <li class="skill-row">
-              <span class="skill-name">GitHub CLI &amp; REST API Automation</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" class="skill-evidence-btn">10 Submitted PRs</a>
+              <span class="skill-label">GitHub CLI &amp; REST Automation</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" class="skill-evidence-link">10 Submitted PRs</a>
             </li>
             <li class="skill-row">
-              <span class="skill-name">Cryptographic Hashing (SHA-256 Invariance)</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/116" target="_blank" rel="noopener" class="skill-evidence-btn">PR #116 &bull; R10-T049</a>
+              <span class="skill-label">Cryptographic Hashing (SHA-256)</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/116" target="_blank" rel="noopener" class="skill-evidence-link">PR #116 &bull; R10-T049</a>
             </li>
           </ul>
         </div>
 
-        <!-- Skill 4 -->
+        <!-- Card 4 -->
         <div class="skill-card">
-          <div class="skill-icon-bar">&#x1F3D7;&#xFE0F;</div>
-          <h3 class="skill-title">Software Architecture</h3>
-          <ul class="skill-items">
+          <div class="skill-icon-wrap">&#x1F5C3;</div>
+          <h3 class="skill-category-name">Software Architecture</h3>
+          <ul class="skill-list">
             <li class="skill-row">
-              <span class="skill-name">VCS Object Graph Architecture</span>
-              <a href="https://github.com/krrishsinah-tech/minigit" target="_blank" rel="noopener" class="skill-evidence-btn">minigit repo</a>
+              <span class="skill-label">VCS Object Graph Architecture</span>
+              <a href="https://github.com/krrishsinah-tech/minigit" target="_blank" rel="noopener" class="skill-evidence-link">minigit repo</a>
             </li>
             <li class="skill-row">
-              <span class="skill-name">Deterministic State Decoupling</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener" class="skill-evidence-btn">PR #117 &bull; R10-T050</a>
+              <span class="skill-label">Deterministic State Decoupling</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener" class="skill-evidence-link">PR #117 &bull; R10-T050</a>
             </li>
             <li class="skill-row">
-              <span class="skill-name">HTTP Status &amp; Failure Classification</span>
-              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/114" target="_blank" rel="noopener" class="skill-evidence-btn">PR #114 &bull; R10-T047</a>
+              <span class="skill-label">HTTP Failure Taxonomy Classifiers</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/114" target="_blank" rel="noopener" class="skill-evidence-link">PR #114 &bull; R10-T047</a>
             </li>
           </ul>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: S&AI OPEN SOURCE CONTRIBUTIONS (3 MARKS - HIGHEST WEIGHT) -->
+    <!-- SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS (3.0 MARKS - HIGHEST WEIGHT) -->
     <section id="sai-contributions">
       <div class="section-header">
-        <div class="section-num">Section 03 &bull; 3.0 Marks (Highest Weight)</div>
+        <div class="section-tag">Section 03 &bull; 3.0 Marks (Highest Weight)</div>
         <h2 class="section-title">S&amp;AI Open-Source Contributions</h2>
       </div>
 
-      <div class="sai-banner">
+      <div class="org-banner">
         <div>
-          <div class="sai-banner-title">Organization Repository: S-AI-Projects / free-programming-books</div>
-          <div class="sai-banner-sub">Upstream Reference: EbookFoundation/free-programming-books &bull; 10 PRs Verified</div>
+          <div class="org-banner-title">Organization Repository: S-AI-Projects / free-programming-books</div>
+          <div class="org-banner-sub">Upstream Reference: EbookFoundation/free-programming-books &bull; Base Branch: main</div>
         </div>
-        <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" class="btn-action btn-action-primary" style="font-size: 0.85rem; padding: 0.5rem 1.2rem;">
-          GitHub Search: author:krrishsinah-tech &rarr;
+        <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" class="btn btn-primary" style="font-size: 0.85rem; padding: 0.5rem 1.25rem;">
+          View All 10 Pull Requests on GitHub &rarr;
         </a>
       </div>
 
-      <!-- PR CARDS LIST -->
-      <div class="prs-container">
+      <div class="prs-grid">
 
         <!-- PR 108 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T041</span>
+              <span class="pr-task-badge">Task R10-T041</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/108" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/108" target="_blank" rel="noopener">
                   [R10-T041] Parse the entries: free courses en &bull; Pull Request #108 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #108</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #108</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>courses/free-courses-en.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/5" target="_blank" rel="noopener">#5</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T041</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Implemented <code>tools/course_checks/r10-t041.py</code> with a scoped regex parser extracting display names, full URLs with fragment preservation, and metadata. Added fenced-code block tracking to ignore fake links in markdown documentation, backed by offline test fixtures.
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               Markdown regex parsers often extract false-positive links from code examples; tracking fence boundaries guarantees catalog extraction accuracy and preserves source line numbers (127–129).
             </div>
           </div>
@@ -1216,31 +1156,31 @@
 
         <!-- PR 109 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T042</span>
+              <span class="pr-task-badge">Task R10-T042</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/109" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/109" target="_blank" rel="noopener">
                   [R10-T042] Verify redirects: free courses fi &bull; Pull Request #109 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #109</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #109</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>courses/free-courses-fi.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/43" target="_blank" rel="noopener">#43</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T042</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Built <code>tools/course_checks/r10-t042.py</code> featuring a deterministic redirect classifier, offline JSON fixtures, and 7 unit tests covering live 200 responses, 301 permanent moves, redirect loops, and timeouts.
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               Automated catalog checkers must not propose link deletion for transient network blips or legitimate HTTP 301 migrations. Strict classification prevents accidental linkrot in Finnish language catalogs.
             </div>
           </div>
@@ -1248,31 +1188,31 @@
 
         <!-- PR 110 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T043</span>
+              <span class="pr-task-badge">Task R10-T043</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/110" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/110" target="_blank" rel="noopener">
                   [R10-T043] Detect probable duplicates: problem sets competitive programming &bull; Pull Request #110 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #110</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #110</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>more/problem-sets-competitive-programming.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/44" target="_blank" rel="noopener">#44</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T043</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Built duplicate detection engine in <code>tools/course_checks/r10-t043.py</code> applying conservative URL normalization rules (lowercasing hosts, scheme consistency) while preserving distinct query parameters and hash fragments.
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               Successfully flagged exact duplicates across categories (e.g. <code>https://a2oj.netlify.app</code> at line 14 and line 100) while preventing destructive deduplication of distinct course problem sets.
             </div>
           </div>
@@ -1280,31 +1220,31 @@
 
         <!-- PR 111 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T044</span>
+              <span class="pr-task-badge">Task R10-T044</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/111" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/111" target="_blank" rel="noopener">
                   [R10-T044] Check category placement: free programming playgrounds &bull; Pull Request #111 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #111</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #111</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>more/free-programming-playgrounds.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/45" target="_blank" rel="noopener">#45</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T044</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Built heading hierarchy and section placement validator in <code>tools/course_checks/r10-t044.py</code> to enforce strict alphabetical ordering and validate Markdown heading level progression (H3 to H4).
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               Large curated lists degrade when heading levels skip or entries are placed out of alphabetical order. The tool asserts structure without requiring live network access.
             </div>
           </div>
@@ -1312,31 +1252,31 @@
 
         <!-- PR 112 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T045</span>
+              <span class="pr-task-badge">Task R10-T045</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/112" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/112" target="_blank" rel="noopener">
                   [R10-T045] Verify entry metadata: free programming books ml &bull; Pull Request #112 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #112</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #112</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>books/free-programming-books-ml.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/46" target="_blank" rel="noopener">#46</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T045</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Developed <code>tools/course_checks/r10-t045.py</code> to parse and validate author and format tags against strict catalogue conventions (<code>- &lt;Author&gt; (&lt;Format&gt;)</code>).
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               Verified SCERT curriculum books from Samagra KITE Kerala, confirming authoritative author citations and PDF format specification while maintaining source hash invariance.
             </div>
           </div>
@@ -1344,31 +1284,31 @@
 
         <!-- PR 113 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T046</span>
+              <span class="pr-task-badge">Task R10-T046</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/113" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/113" target="_blank" rel="noopener">
                   [R10-T046] Make checks work offline: free podcasts screencasts fi &bull; Pull Request #113 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #113</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #113</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>casts/free-podcasts-screencasts-fi.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/47" target="_blank" rel="noopener">#47</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T046</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Created fully offline test harness in <code>tools/course_checks/r10-t046.py</code> using mock response adapters and local fixture trees, completely decoupling test execution from live network sockets.
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               External podcast and video endpoints frequently throttle automated scrapers. Mocking ensures determinism, speed, and 100% reproducible CI test outcomes.
             </div>
           </div>
@@ -1376,31 +1316,31 @@
 
         <!-- PR 114 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T047</span>
+              <span class="pr-task-badge">Task R10-T047</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/114" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/114" target="_blank" rel="noopener">
                   [R10-T047] Classify failures correctly: free programming books sv &bull; Pull Request #114 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #114</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #114</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>books/free-programming-books-sv.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/48" target="_blank" rel="noopener">#48</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T047</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Implemented failure taxonomy classification in <code>tools/course_checks/r10-t047.py</code>, formally categorizing permanent resource removal (404/410) vs. transient server pressure (503/429/timeouts).
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               Enforces the project governance rule that single automated failures must never trigger resource removal, protecting Swedish programming book entries from wrongful deletion.
             </div>
           </div>
@@ -1408,31 +1348,31 @@
 
         <!-- PR 115 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T048</span>
+              <span class="pr-task-badge">Task R10-T048</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/115" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/115" target="_blank" rel="noopener">
                   [R10-T048] Check the list's formatting: free courses kk &bull; Pull Request #115 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #115</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #115</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>courses/free-courses-kk.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/49" target="_blank" rel="noopener">#49</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T048</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Engineered list format validator in <code>tools/course_checks/r10-t048.py</code> with unit test fixtures testing bullet indentation, heading levels, and Cyrillic character set handling.
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               Preserves consistent markdown syntax across international localized catalogues without corrupting non-ASCII UTF-8 characters.
             </div>
           </div>
@@ -1440,31 +1380,31 @@
 
         <!-- PR 116 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T049</span>
+              <span class="pr-task-badge">Task R10-T049</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/116" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/116" target="_blank" rel="noopener">
                   [R10-T049] Explain access requirements: free courses kn &bull; Pull Request #116 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #116</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #116</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>courses/free-courses-kn.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/50" target="_blank" rel="noopener">#50</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T049</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Implemented access requirements analyzer in <code>tools/course_checks/r10-t049.py</code> asserting that no authentication tokens, credentials, or session cookies are captured or stored.
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               Verified that assigned Kannada YouTube playlists offer unrestricted public access, confirming free access compliance while enforcing security invariants.
             </div>
           </div>
@@ -1472,31 +1412,31 @@
 
         <!-- PR 117 -->
         <article class="pr-card">
-          <div class="pr-card-header">
+          <div class="pr-top-bar">
             <div>
-              <span class="pr-badge-id">Task R10-T050</span>
+              <span class="pr-task-badge">Task R10-T050</span>
               <h3 style="margin-top: 0.35rem;">
-                <a class="pr-link-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener">
+                <a class="pr-link-heading" href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener">
                   [R10-T050] Document a repeatable maintenance pass: free programming books no &bull; Pull Request #117 &rarr;
                 </a>
               </h3>
             </div>
-            <span class="pr-status-pill">&#x2714; Submitted &bull; PR #117</span>
+            <span class="pr-verified-pill">&#x2714; Submitted &bull; PR #117</span>
           </div>
-          <div class="pr-meta-row">
+          <div class="pr-metadata-row">
             <span>Target: <code>books/free-programming-books-no.md</code></span>
             <span>&bull;</span>
             <span>Related Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/51" target="_blank" rel="noopener">#51</a></span>
             <span>&bull;</span>
             <span>Branch: <code>student/e26b07f1180/R10-T050</code></span>
           </div>
-          <div class="pr-detail-grid">
-            <div class="pr-field-box">
-              <div class="pr-field-label">Code Modifications</div>
+          <div class="pr-info-grid">
+            <div class="pr-info-box">
+              <div class="pr-info-label">Code Modifications</div>
               Architected repeatable maintenance pass in <code>tools/course_checks/r10-t050.py</code> strictly decoupling observed facts (HTTP status, document length, verified format) from editorial recommendations (retain/update).
             </div>
-            <div class="pr-field-box rationale">
-              <div class="pr-field-label">Technical Rationale</div>
+            <div class="pr-info-box rationale">
+              <div class="pr-info-label">Technical Rationale</div>
               Verified active University of Oslo (UiO) LaTeX course PDFs, guaranteeing stable, deterministic reports across repeated automated maintenance passes.
             </div>
           </div>
@@ -1508,32 +1448,32 @@
     <!-- SECTION 4: PROJECTS (2.5 MARKS) -->
     <section id="projects">
       <div class="section-header">
-        <div class="section-num">Section 04 &bull; 2.5 Marks</div>
-        <h2 class="section-title">Technical Projects</h2>
+        <div class="section-tag">Section 04 &bull; 2.5 Marks</div>
+        <h2 class="section-title">Featured Technical Projects</h2>
       </div>
 
       <div class="projects-grid">
 
-        <!-- Project 1: Citizen Scheme Awareness Portal -->
+        <!-- Project 1: Citizen Scheme Awareness Portal (HackDay2026 link) -->
         <div class="project-card">
           <div>
-            <div class="project-category-tag">&#x1F310; Social Impact &bull; Hacktoberfest 2026</div>
+            <div class="project-eyebrow">&#x1F310; Social Impact &bull; Civic Technology</div>
             <h3 class="project-title">Citizen Scheme Awareness &amp; Benefit Claim Portal</h3>
             
-            <div class="project-pills">
-              <span class="project-pill">Python</span>
-              <span class="project-pill">Web Tech</span>
-              <span class="project-pill">API Integration</span>
-              <span class="project-pill">Accessibility</span>
-              <span class="project-pill">Git</span>
+            <div class="project-tech-pills">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">REST APIs</span>
+              <span class="tech-pill">Civic Tech</span>
+              <span class="tech-pill">Accessibility</span>
+              <span class="tech-pill">Git</span>
             </div>
 
-            <div class="project-desc-block">
+            <div class="project-body">
               <div>
-                <strong>Problem Statement:</strong> Millions of eligible citizens, especially in underserved and rural communities, miss out on critical government welfare and educational assistance schemes simply due to a lack of awareness, complex eligibility jargon, and fragmented claim channels.
+                <strong>Problem Statement:</strong> Millions of eligible citizens, especially in underserved communities, miss out on critical government welfare and educational assistance programs simply due to lack of awareness, complex eligibility jargon, and fragmented claim channels.
               </div>
               <div>
-                <strong>Solution Architecture:</strong> Conceptualized and built during Hacktoberfest, this platform bridges the civic information gap. It features a simplified scheme discovery engine, eligibility self-assessment questionnaires, and localized guidance that empowers users to identify benefits they qualify for and provides step-by-step instructions on claiming them.
+                <strong>Solution Architecture:</strong> Engineered a civic awareness web platform that bridges this information gap. The application indexes welfare schemes, provides an intuitive eligibility questionnaire, and generates simplified, step-by-step guidance enabling citizens to successfully discover and claim their entitled benefits.
               </div>
               <div>
                 <strong>Individual Contribution:</strong> Lead developer responsible for the application architecture, scheme data indexing, user-friendly benefit categorization, and establishing repository documentation.
@@ -1541,28 +1481,28 @@
             </div>
           </div>
 
-          <a href="https://github.com/krrishsinah-tech/HackDay2026" target="_blank" rel="noopener" class="btn-action btn-action-secondary" style="width: 100%; justify-content: center;">
+          <a href="https://github.com/krrishsinah-tech/HackDay2026" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%; justify-content: center;">
             View Project Repository &rarr;
           </a>
         </div>
 
-        <!-- Project 2: S&AI Verification Engine -->
+        <!-- Project 2: S&AI Verification Suite -->
         <div class="project-card">
           <div>
-            <div class="project-category-tag">&#x26A1; Developer Tooling &bull; Open-Source</div>
+            <div class="project-eyebrow">&#x26A1; Developer Infrastructure &bull; CI/CD Tooling</div>
             <h3 class="project-title">Automated Catalogue Integrity &amp; Verification Suite</h3>
             
-            <div class="project-pills">
-              <span class="project-pill">Python 3</span>
-              <span class="project-pill">Regex Engine</span>
-              <span class="project-pill">Unittest &amp; Mock</span>
-              <span class="project-pill">SHA-256 Hashing</span>
-              <span class="project-pill">Isolated Sandboxing</span>
+            <div class="project-tech-pills">
+              <span class="tech-pill">Python 3</span>
+              <span class="tech-pill">Regex Tokenizers</span>
+              <span class="tech-pill">Unittest &amp; Mock</span>
+              <span class="tech-pill">SHA-256 Hashing</span>
+              <span class="tech-pill">Sandboxing</span>
             </div>
 
-            <div class="project-desc-block">
+            <div class="project-body">
               <div>
-                <strong>Problem Statement:</strong> Large-scale curated open-source repositories containing tens of thousands of learning resources suffer from broken links, subtle metadata drift, malformed Markdown syntax, and rate-limit induced CI/CD test flakiness across multi-lingual directories.
+                <strong>Problem Statement:</strong> Curated open-source catalogues containing tens of thousands of resources frequently suffer from broken links, subtle metadata drift, malformed Markdown syntax, and rate-limit induced test flakiness across multi-lingual directories.
               </div>
               <div>
                 <strong>Solution Architecture:</strong> Designed a suite of 10 modular, file-scoped Python verification tools (<code>tools/course_checks/</code>) featuring regex-based AST tokenizers, mock network adapters, and offline test harnesses. Built automated runners (<code>work/&lt;TASK_ID&gt;/check.py</code>) executing inside isolated temporary directories (<code>tempfile</code>) and asserting cryptographic SHA-256 hash invariance of source catalog files before and after execution.
@@ -1573,7 +1513,7 @@
             </div>
           </div>
 
-          <a href="https://github.com/krrishsinah-tech/free-programming-books" target="_blank" rel="noopener" class="btn-action btn-action-secondary" style="width: 100%; justify-content: center;">
+          <a href="https://github.com/krrishsinah-tech/free-programming-books" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%; justify-content: center;">
             View Project Repository &rarr;
           </a>
         </div>
@@ -1581,17 +1521,17 @@
         <!-- Project 3: MiniGit -->
         <div class="project-card">
           <div>
-            <div class="project-category-tag">&#x1F5C3;&#xFE0F; Systems Programming &bull; Algorithms</div>
+            <div class="project-eyebrow">&#x1F5C3; Systems Programming &bull; Computer Science Internals</div>
             <h3 class="project-title">MiniGit: Distributed Version Control Engine</h3>
             
-            <div class="project-pills">
-              <span class="project-pill">Python 3</span>
-              <span class="project-pill">Content-Addressable Storage</span>
-              <span class="project-pill">Zlib</span>
-              <span class="project-pill">Directed Acyclic Graphs</span>
+            <div class="project-tech-pills">
+              <span class="tech-pill">Python 3</span>
+              <span class="tech-pill">Content-Addressable Storage</span>
+              <span class="tech-pill">Zlib</span>
+              <span class="tech-pill">Directed Acyclic Graphs</span>
             </div>
 
-            <div class="project-desc-block">
+            <div class="project-body">
               <div>
                 <strong>Problem Statement:</strong> Understanding the low-level internals of content-addressable storage, snapshot-based versioning, and commit-tree graph traversal requires implementing core distributed version control primitives from scratch.
               </div>
@@ -1604,7 +1544,7 @@
             </div>
           </div>
 
-          <a href="https://github.com/krrishsinah-tech/minigit" target="_blank" rel="noopener" class="btn-action btn-action-secondary" style="width: 100%; justify-content: center;">
+          <a href="https://github.com/krrishsinah-tech/minigit" target="_blank" rel="noopener" class="btn btn-secondary" style="width: 100%; justify-content: center;">
             View Project Repository &rarr;
           </a>
         </div>
@@ -1612,24 +1552,24 @@
       </div>
     </section>
 
-    <!-- SECTION 5: EDUCATION AND ACHIEVEMENTS (1 MARK) -->
+    <!-- SECTION 5: EDUCATION AND ACHIEVEMENTS (1.0 MARK) -->
     <section id="education">
       <div class="section-header">
-        <div class="section-num">Section 05 &bull; 1.0 Mark</div>
+        <div class="section-tag">Section 05 &bull; 1.0 Mark</div>
         <h2 class="section-title">Education &amp; Achievements</h2>
       </div>
 
-      <div class="edu-achieve-container">
+      <div class="edu-achieve-split">
 
         <!-- Column 1: Education -->
         <div>
-          <div class="sub-col-title">&#x1F393; Academic Background</div>
+          <div class="split-col-title">&#x1F393; Academic Background</div>
 
-          <div class="timeline-card">
-            <div class="timeline-title">B.Tech in Computer Science &amp; Artificial Intelligence</div>
-            <div class="timeline-subtitle">Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</div>
-            <div class="timeline-date">August 2026 &ndash; 2030 (Expected Graduation) &bull; Current: 1st Year</div>
-            <p class="timeline-desc">
+          <div class="card-entry">
+            <div class="entry-primary-title">B.Tech in Computer Science &amp; Artificial Intelligence</div>
+            <div class="entry-subtitle">Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</div>
+            <div class="entry-time">August 2026 &ndash; 2030 (Expected Graduation) &bull; Current: 1st Year</div>
+            <p class="entry-description">
               Rigorous curriculum emphasizing computer science foundations, algorithm design, systems software, and artificial intelligence fundamentals. Actively participating in developer tracks, hands-on software labs, and open-source contribution cohorts.
             </p>
           </div>
@@ -1637,31 +1577,31 @@
 
         <!-- Column 2: Achievements -->
         <div>
-          <div class="sub-col-title">&#x1F3C6; Verified Accomplishments</div>
+          <div class="split-col-title">&#x1F3C6; Verified Accomplishments</div>
 
           <!-- HackDay 2026 -->
-          <div class="timeline-card achievement">
-            <div class="timeline-title">Newton School HackDay 2026 Participant</div>
-            <div class="timeline-subtitle">HackDay Coding Hackathon &bull; Newton School of Technology</div>
-            <div class="timeline-date">October 2026 &bull; Verified Repository Proof</div>
-            <p class="timeline-desc" style="margin-bottom: 0.6rem;">
+          <div class="card-entry achievement">
+            <div class="entry-primary-title">Newton School HackDay 2026 Participant</div>
+            <div class="entry-subtitle">HackDay Coding Hackathon &bull; Newton School of Technology</div>
+            <div class="entry-time">October 2026 &bull; Verified Repository Proof</div>
+            <p class="entry-description" style="margin-bottom: 0.6rem;">
               Developed and showcased a collaborative software solution during the intensive HackDay 2026 hackathon, focusing on modern web engineering and responsive interface design.
             </p>
-            <a href="https://github.com/krrishsinah-tech/HackDay2026" target="_blank" rel="noopener" style="font-size: 0.825rem; font-family: var(--font-mono); color: var(--chocobi-green); font-weight: 700;">
+            <a href="https://github.com/krrishsinah-tech/HackDay2026" target="_blank" rel="noopener" style="font-size: 0.825rem; font-family: var(--font-mono); color: var(--accent-emerald); font-weight: 600; text-decoration: none;">
               Verify on GitHub: HackDay2026 Repository &rarr;
             </a>
           </div>
 
           <!-- S&AI Track -->
-          <div class="timeline-card achievement">
-            <div class="timeline-title">S&amp;AI Open-Source Contributor Award</div>
-            <div class="timeline-subtitle">System &amp; AI Essentials (S&amp;AI) Coursework Track</div>
-            <div class="timeline-date">November 2026 &bull; Verified Pull Requests</div>
-            <p class="timeline-desc" style="margin-bottom: 0.6rem;">
+          <div class="card-entry achievement">
+            <div class="entry-primary-title">S&amp;AI Open-Source Contributor Award</div>
+            <div class="entry-subtitle">System &amp; AI Essentials (S&amp;AI) Coursework Track</div>
+            <div class="entry-time">November 2026 &bull; Verified Pull Requests</div>
+            <p class="entry-description" style="margin-bottom: 0.6rem;">
               Successfully implemented, tested, and submitted all 10 assigned open-source developer tooling challenges across multi-lingual learning catalogues with 100% test passing metrics.
             </p>
-            <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" style="font-size: 0.825rem; font-family: var(--font-mono); color: var(--chocobi-green); font-weight: 700;">
-              Verify on GitHub: 10 Merged/Submitted PRs &rarr;
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" style="font-size: 0.825rem; font-family: var(--font-mono); color: var(--accent-emerald); font-weight: 600; text-decoration: none;">
+              Verify on GitHub: 10 Submitted Pull Requests &rarr;
             </a>
           </div>
 
@@ -1670,38 +1610,38 @@
       </div>
     </section>
 
-    <!-- SECTION 6: CONTACT (1 MARK) -->
+    <!-- SECTION 6: CONTACT (1.0 MARK) -->
     <section id="contact">
       <div class="section-header">
-        <div class="section-num">Section 06 &bull; 1.0 Mark</div>
+        <div class="section-tag">Section 06 &bull; 1.0 Mark</div>
         <h2 class="section-title">Contact &amp; Connect</h2>
       </div>
 
-      <div class="contact-wrapper">
-        <p style="color: var(--text-muted); font-size: 1.05rem; margin-bottom: 0.5rem;">
-          Looking for a proactive, high-energy Software Development Engineer (SDE) intern? Let's connect!
+      <div class="contact-card-wrapper">
+        <p style="color: var(--text-secondary); font-size: 1.05rem; margin-bottom: 0.5rem;">
+          Looking for a proactive, disciplined Software Development Engineer (SDE) intern? Let's connect!
         </p>
 
         <div class="contact-grid">
 
           <div class="contact-box">
             <span class="contact-label">Professional Email</span>
-            <a class="contact-link" href="mailto:krrishsinha.tech@gmail.com">krrishsinha.tech@gmail.com</a>
+            <a class="contact-value-link" href="mailto:krrishsinha.tech@gmail.com">krrishsinha.tech@gmail.com</a>
           </div>
 
           <div class="contact-box">
-            <span class="contact-label">GitHub Profile (Verified Course Account)</span>
-            <a class="contact-link" href="https://github.com/krrishsinah-tech" target="_blank" rel="noopener">@krrishsinah-tech</a>
+            <span class="contact-label">GitHub Account (Official Course Account)</span>
+            <a class="contact-value-link" href="https://github.com/krrishsinah-tech" target="_blank" rel="noopener">@krrishsinah-tech</a>
           </div>
 
           <div class="contact-box">
             <span class="contact-label">LinkedIn Profile</span>
-            <a class="contact-link" href="https://www.linkedin.com/in/krrishsinha17/" target="_blank" rel="noopener">linkedin.com/in/krrishsinha17</a>
+            <a class="contact-value-link" href="https://www.linkedin.com/in/krrishsinha17/" target="_blank" rel="noopener">linkedin.com/in/krrishsinha17</a>
           </div>
 
           <div class="contact-box">
-            <span class="contact-label">Institution / Campus</span>
-            <span class="contact-link" style="color: var(--shin-yellow);">Newton School of Technology, Pune</span>
+            <span class="contact-label">Campus / Institution</span>
+            <span class="contact-value-link" style="color: var(--text-primary);">Newton School of Technology, Pune</span>
           </div>
 
         </div>
@@ -1713,21 +1653,20 @@
   <!-- FOOTER -->
   <footer>
     <div class="container">
-      <div class="footer-shinchan-easter">&#x2728; Buri Buri Zaemon Approved &bull; Action Kamen Energy &#x2728;</div>
-      <p style="margin-bottom: 0.4rem;">
+      <p style="margin-bottom: 0.4rem; font-weight: 600; color: var(--text-secondary);">
         &copy; 2026 Krrish Sinha &bull; Enrollment / URN: <code>e26b07f1180</code> &bull; Newton School of Technology (ADYPU)
       </p>
-      <p style="font-size: 0.8rem; color: var(--text-subtle);">
-        Built for System &amp; AI Essentials (S&amp;AI) Internal Assessment &bull; Hosted publicly on GitHub Pages
+      <p style="font-size: 0.8rem; color: var(--text-dim);">
+        Engineered for System &amp; AI Essentials (S&amp;AI) Internal Assessment &bull; Hosted publicly on GitHub Pages
       </p>
     </div>
   </footer>
 
   <!-- ==========================================================================
-       INTERACTIVE CANVAS & SYNCED CURSOR JAVASCRIPT
+       PRECISION MINIMALIST CURSOR & SUBTLE CONSTELLATION CANVAS SCRIPT
        ========================================================================== -->
   <script>
-    // 1. SYNCED DUAL CURSOR ANIMATION
+    // 1. PRECISION DUAL-ELEMENT CURSOR INTERACTION
     const cursorDot = document.getElementById('cursor-dot');
     const cursorRing = document.getElementById('cursor-ring');
     let mouseX = window.innerWidth / 2;
@@ -1742,28 +1681,26 @@
       cursorDot.style.top = `${mouseY}px`;
     });
 
-    function renderCursorRing() {
-      // Smooth interpolation for delayed follow ring
-      ringX += (mouseX - ringX) * 0.18;
-      ringY += (mouseY - ringY) * 0.18;
+    function renderCursor() {
+      ringX += (mouseX - ringX) * 0.16;
+      ringY += (mouseY - ringY) * 0.16;
       cursorRing.style.left = `${ringX}px`;
       cursorRing.style.top = `${ringY}px`;
-      requestAnimationFrame(renderCursorRing);
+      requestAnimationFrame(renderCursor);
     }
-    renderCursorRing();
+    renderCursor();
 
-    // Hover state for interactive elements
-    const interactiveElements = document.querySelectorAll('a, button, .skill-card, .pr-card, .project-card, .timeline-card, .contact-box');
-    interactiveElements.forEach(el => {
+    const interactives = document.querySelectorAll('a, button, .skill-card, .pr-card, .project-card, .card-entry, .contact-box');
+    interactives.forEach(el => {
       el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
       el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
     });
 
-    // 2. INTERACTIVE AMBIENT PARTICLE CANVAS
+    // 2. SUBTLE STELLAR CONSTELLATION PARTICLES CANVAS
     const canvas = document.getElementById('ambient-canvas');
     const ctx = canvas.getContext('2d');
     let particles = [];
-    const colors = ['#ff3b56', '#ffd23f', '#3a86ff', '#06d6a0'];
+    const particleCount = 40;
 
     function resizeCanvas() {
       canvas.width = window.innerWidth;
@@ -1772,86 +1709,62 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    class Particle {
-      constructor(x, y, isClick = false) {
-        this.x = x || Math.random() * canvas.width;
-        this.y = y || Math.random() * canvas.height;
-        this.size = isClick ? Math.random() * 5 + 3 : Math.random() * 3 + 1;
-        this.color = colors[Math.floor(Math.random() * colors.length)];
-        this.speedX = isClick ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 0.8;
-        this.speedY = isClick ? (Math.random() - 0.5) * 6 : (Math.random() - 0.5) * 0.8;
-        this.alpha = isClick ? 1 : Math.random() * 0.5 + 0.2;
-        this.decay = isClick ? 0.02 : 0;
-        this.isClick = isClick;
+    class StarParticle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 1.5 + 0.6;
+        this.speedX = (Math.random() - 0.5) * 0.35;
+        this.speedY = (Math.random() - 0.5) * 0.35;
+        this.opacity = Math.random() * 0.5 + 0.2;
       }
 
       update() {
         this.x += this.speedX;
         this.y += this.speedY;
-        if (this.isClick) {
-          this.alpha -= this.decay;
-        } else {
-          if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-          if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-        }
+
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
       }
 
       draw() {
-        ctx.save();
-        ctx.globalAlpha = Math.max(0, this.alpha);
-        ctx.fillStyle = this.color;
+        ctx.fillStyle = `rgba(165, 180, 252, ${this.opacity})`;
         ctx.beginPath();
         ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
-        ctx.restore();
       }
     }
 
-    // Spawn initial particles
-    for (let i = 0; i < 45; i++) {
-      particles.push(new Particle());
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new StarParticle());
     }
 
-    // Particle burst on click
-    window.addEventListener('click', (e) => {
-      for (let i = 0; i < 18; i++) {
-        particles.push(new Particle(e.clientX, e.clientY, true));
-      }
-    });
-
-    // Trail particles on mouse move
-    let moveCounter = 0;
-    window.addEventListener('mousemove', (e) => {
-      moveCounter++;
-      if (moveCounter % 4 === 0) {
-        const p = new Particle(e.clientX, e.clientY, true);
-        p.speedX *= 0.4;
-        p.speedY *= 0.4;
-        p.decay = 0.035;
-        particles.push(p);
-      }
-    });
-
-    function animateParticles() {
+    function animateStars() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = particles.length - 1; i >= 0; i--) {
+
+      for (let i = 0; i < particles.length; i++) {
         particles[i].update();
         particles[i].draw();
-        if (particles[i].isClick && particles[i].alpha <= 0) {
-          particles.splice(i, 1);
+
+        // Connect nearby stars with delicate stardust lines
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          if (dist < 110) {
+            ctx.strokeStyle = `rgba(99, 102, 241, ${0.12 * (1 - dist / 110)})`;
+            ctx.lineWidth = 0.7;
+            ctx.beginPath();
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
         }
       }
-      requestAnimationFrame(animateParticles);
+      requestAnimationFrame(animateStars);
     }
-    animateParticles();
-
-    // 3. COPY EMAIL TOAST HELPER
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2500);
-    }
+    animateStars();
   </script>
 </body>
 </html>
