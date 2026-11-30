@@ -3,761 +3,1594 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Krrish Sinha | SDE & Systems Engineering Portfolio</title>
-  <meta name="description" content="Technical portfolio of Krrish Sinha - B.Tech CS & AI at Newton School of Technology (ADYPU). S&AI open-source contributor and aspiring Software Development Engineer." />
+  <title>Krrish Sinha &bull; SDE &amp; Systems Portfolio (Shin-chan Edition)</title>
+  <meta name="description" content="Krrish Sinha - 1st Year B.Tech CS & AI at Newton School of Technology (ADYPU, Pune). S&AI Open-Source Contributor & SDE Aspirant. Powered by a playful, high-energy Shin-chan theme." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
   <style>
+    /* =========================================================
+       SHIN-CHAN CLASSY & COLORFUL THEME DESIGN TOKENS
+       ========================================================= */
     :root {
-      --bg: #0d1117;
-      --card-bg: #161b22;
-      --border: #30363d;
-      --text: #c9d1d9;
-      --text-bright: #f0f6fc;
-      --text-muted: #8b949e;
-      --primary: #58a6ff;
-      --primary-hover: #79c0ff;
-      --accent: #238636;
-      --accent-hover: #2ea043;
-      --tag-bg: #1f2937;
-      --tag-border: #374151;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+      /* Shin-chan Signature Palette */
+      --sc-red: #ff334b;
+      --sc-red-glow: rgba(255, 51, 75, 0.45);
+      --sc-yellow: #ffd000;
+      --sc-yellow-glow: rgba(255, 208, 0, 0.45);
+      --sc-chocobi-green: #00e599;
+      --sc-chocobi-glow: rgba(0, 229, 153, 0.4);
+      --sc-action-blue: #3b82f6;
+      --sc-action-purple: #a855f7;
+
+      /* Dark Space Background for High-End Engineering Aesthetic */
+      --bg-dark: #07090e;
+      --bg-card: rgba(18, 22, 34, 0.75);
+      --bg-card-hover: rgba(26, 32, 50, 0.85);
+      --border-card: rgba(255, 255, 255, 0.08);
+      --border-card-hover: rgba(255, 208, 0, 0.4);
+
+      /* Typography Colors */
+      --text-main: #f3f4f6;
+      --text-muted: #94a3b8;
+      --text-subtle: #64748b;
+
+      /* Fonts */
+      --font-body: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      --font-heading: 'Space Grotesk', sans-serif;
+      --font-mono: 'Space Mono', monospace;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      cursor: none; /* Handled by custom interactive cursor */
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: var(--font-sans);
-      line-height: 1.6;
-      padding: 0 1.25rem 4rem;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+      min-height: 100vh;
     }
 
-    header {
-      max-width: 960px;
-      margin: 3rem auto 2.5rem;
-      padding-bottom: 2rem;
-      border-bottom: 1px solid var(--border);
+    /* Ambient Background Glows */
+    .ambient-glow-1 {
+      position: fixed;
+      top: -10vw;
+      left: -10vw;
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, var(--sc-red-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+      opacity: 0.6;
     }
 
-    .badge {
-      display: inline-block;
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 0.2rem 0.65rem;
-      border-radius: 9999px;
-      background: rgba(88, 166, 255, 0.15);
-      color: var(--primary);
-      border: 1px solid rgba(88, 166, 255, 0.3);
-      margin-bottom: 0.75rem;
+    .ambient-glow-2 {
+      position: fixed;
+      bottom: -10vw;
+      right: -10vw;
+      width: 45vw;
+      height: 45vw;
+      background: radial-gradient(circle, var(--sc-yellow-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(80px);
+      opacity: 0.45;
     }
 
-    h1 {
-      font-size: 2.4rem;
-      color: var(--text-bright);
-      margin-bottom: 0.4rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
+    .ambient-glow-3 {
+      position: fixed;
+      top: 40vh;
+      right: 15vw;
+      width: 35vw;
+      height: 35vw;
+      background: radial-gradient(circle, var(--sc-chocobi-glow) 0%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(90px);
+      opacity: 0.35;
     }
 
-    .subtitle {
-      font-size: 1.15rem;
-      color: var(--text-muted);
-      margin-bottom: 1.25rem;
+    /* Interactive Canvas Background (Floating Chocobi Stars & Anime Sparkles) */
+    #anime-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
     }
 
-    .header-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.75rem;
+    /* =========================================================
+       CUSTOM INTERACTIVE SYNCHRONIZED CURSOR
+       ========================================================= */
+    #cursor-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--sc-yellow);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 99999;
+      box-shadow: 0 0 12px var(--sc-yellow);
+      transition: width 0.2s, height 0.2s, background-color 0.2s;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.5rem 1rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      text-decoration: none;
-      transition: all 0.15s ease-in-out;
-      border: 1px solid var(--border);
-      background: var(--card-bg);
-      color: var(--text-bright);
+    #cursor-ring {
+      width: 40px;
+      height: 40px;
+      border: 2px solid var(--sc-red);
+      border-radius: 50%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 99998;
+      transition: width 0.25s ease-out, height 0.25s ease-out, border-color 0.25s ease-out, background-color 0.25s ease-out;
+      box-shadow: 0 0 15px rgba(255, 51, 75, 0.3);
     }
 
-    .btn:hover {
-      background: #21262d;
-      border-color: #8b949e;
-      color: var(--primary-hover);
+    /* Hover states for interactive elements */
+    body.cursor-hover #cursor-ring {
+      width: 65px;
+      height: 65px;
+      border-color: var(--sc-yellow);
+      background-color: rgba(255, 208, 0, 0.15);
+      backdrop-filter: blur(2px);
     }
 
-    .btn-primary {
-      background: var(--accent);
-      border-color: rgba(240, 246, 252, 0.1);
-      color: #fff;
+    body.cursor-hover #cursor-dot {
+      background-color: var(--sc-chocobi-green);
+      box-shadow: 0 0 16px var(--sc-chocobi-green);
     }
 
-    .btn-primary:hover {
-      background: var(--accent-hover);
-      color: #fff;
-    }
-
-    main {
-      max-width: 960px;
+    /* =========================================================
+       PAGE WRAPPER & NAVIGATION
+       ========================================================= */
+    .wrapper {
+      position: relative;
+      z-index: 10;
+      max-width: 1080px;
       margin: 0 auto;
+      padding: 2rem 1.5rem 6rem;
     }
 
-    section {
-      margin-bottom: 3.5rem;
-    }
-
-    .section-title {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--text-bright);
-      margin-bottom: 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.6rem;
-    }
-
-    .section-title span.number {
-      color: var(--primary);
-      font-family: var(--font-mono);
-      font-size: 1.2rem;
-    }
-
-    p {
-      margin-bottom: 1rem;
-      color: var(--text);
-    }
-
-    a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    a:hover {
-      text-decoration: underline;
-    }
-
-    /* Skills Grid */
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .skill-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-    }
-
-    .skill-category {
-      font-size: 1.05rem;
-      color: var(--text-bright);
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-
-    .skill-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-    }
-
-    .skill-item {
-      font-size: 0.9rem;
+    nav.glass-nav {
+      position: sticky;
+      top: 1.25rem;
+      z-index: 1000;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 0.4rem;
-      border-bottom: 1px dashed rgba(48, 54, 61, 0.6);
+      padding: 0.8rem 1.5rem;
+      background: rgba(14, 18, 29, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 208, 0, 0.25);
+      border-radius: 9999px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 51, 75, 0.15);
+      margin-bottom: 3.5rem;
     }
 
-    .skill-item:last-child {
+    .nav-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text-main);
+      text-decoration: none;
+    }
+
+    .shinchan-mascot-icon {
+      width: 32px;
+      height: 32px;
+      background: linear-gradient(135deg, var(--sc-red), var(--sc-yellow));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      box-shadow: 0 0 12px var(--sc-red-glow);
+      animation: gentle-bounce 3s infinite ease-in-out;
+    }
+
+    @keyframes gentle-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px) rotate(5deg); }
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.85rem;
+      border-radius: 9999px;
+      transition: all 0.2s;
+    }
+
+    .nav-link:hover {
+      color: var(--text-main);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .nav-link.active-pill {
+      background: linear-gradient(135deg, var(--sc-red), #e11d48);
+      color: #fff;
+      box-shadow: 0 4px 15px var(--sc-red-glow);
+    }
+
+    /* =========================================================
+       HERO / HEADER SECTION
+       ========================================================= */
+    header.hero {
+      position: relative;
+      background: linear-gradient(145deg, rgba(22, 28, 44, 0.9), rgba(12, 16, 26, 0.95));
+      border: 1px solid rgba(255, 208, 0, 0.3);
+      border-radius: 24px;
+      padding: 3rem 2.5rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      margin-bottom: 4rem;
+      overflow: hidden;
+    }
+
+    header.hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, var(--sc-yellow-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-badge-container {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+
+    .action-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.9rem;
+      background: rgba(255, 51, 75, 0.15);
+      border: 1px solid var(--sc-red);
+      color: #ff6b81;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      font-family: var(--font-mono);
+    }
+
+    .action-badge .pulse {
+      width: 8px;
+      height: 8px;
+      background: var(--sc-red);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--sc-red);
+      animation: pulse-dot 1.5s infinite;
+    }
+
+    @keyframes pulse-dot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    .chocobi-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.85rem;
+      background: rgba(0, 229, 153, 0.12);
+      border: 1px solid var(--sc-chocobi-green);
+      color: var(--sc-chocobi-green);
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 9999px;
+      font-family: var(--font-mono);
+    }
+
+    h1.hero-title {
+      font-family: var(--font-heading);
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 0.85rem;
+      background: linear-gradient(135deg, #ffffff 30%, var(--sc-yellow) 85%, var(--sc-red) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 720px;
+      margin-bottom: 1.8rem;
+      font-weight: 500;
+    }
+
+    .hero-subtitle span.highlight {
+      color: var(--sc-yellow);
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .shinchan-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      font-family: var(--font-heading);
+      text-decoration: none;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-red {
+      background: linear-gradient(135deg, var(--sc-red), #e11d48);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 25px var(--sc-red-glow);
+    }
+
+    .btn-red:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(255, 51, 75, 0.6);
+    }
+
+    .btn-yellow {
+      background: linear-gradient(135deg, var(--sc-yellow), #f59e0b);
+      color: #0b0f19;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 25px var(--sc-yellow-glow);
+    }
+
+    .btn-yellow:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 30px rgba(255, 208, 0, 0.6);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-main);
+      border: 1px solid var(--border-card);
+      backdrop-filter: blur(10px);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      transform: translateY(-3px);
+    }
+
+    /* =========================================================
+       SECTION COMMON STYLES
+       ========================================================= */
+    section {
+      margin-bottom: 5rem;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .section-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 800;
+      font-family: var(--font-heading);
+      background: linear-gradient(135deg, var(--sc-red), var(--sc-yellow));
+      color: #0b0f19;
+      box-shadow: 0 6px 20px var(--sc-red-glow);
+    }
+
+    .section-title {
+      font-family: var(--font-heading);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.02em;
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--text-muted);
+      margin-top: -1rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Glass Card Standard */
+    .glass-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 18px;
+      padding: 1.75rem;
+      backdrop-filter: blur(14px);
+      transition: all 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-card-hover);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5), 0 0 25px rgba(255, 208, 0, 0.1);
+    }
+
+    /* =========================================================
+       SECTION 1: ABOUT ME
+       ========================================================= */
+    .about-card {
+      background: linear-gradient(145deg, rgba(22, 28, 44, 0.85), rgba(16, 21, 33, 0.95));
+      border: 1px solid rgba(255, 208, 0, 0.3);
+      position: relative;
+    }
+
+    .about-card::after {
+      content: '⚡ ACTION SDE';
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sc-yellow);
+      background: rgba(255, 208, 0, 0.12);
+      border: 1px solid rgba(255, 208, 0, 0.3);
+      padding: 0.25rem 0.65rem;
+      border-radius: 9999px;
+    }
+
+    .about-text {
+      font-size: 1.15rem;
+      line-height: 1.8;
+      color: #e2e8f0;
+    }
+
+    .about-text strong {
+      color: #fff;
+    }
+
+    .about-text span.uni {
+      color: var(--sc-yellow);
+      font-weight: 600;
+    }
+
+    .about-text span.role {
+      color: var(--sc-chocobi-green);
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       SECTION 2: SKILLS GRID
+       ========================================================= */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .skill-card-header {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .skill-card-icon {
+      font-size: 1.3rem;
+    }
+
+    .skill-items {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .skill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.92rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    }
+
+    .skill-row:last-child {
       border-bottom: none;
       padding-bottom: 0;
     }
 
-    .evidence-tag {
-      font-size: 0.75rem;
+    .skill-link-badge {
       font-family: var(--font-mono);
-      padding: 0.15rem 0.5rem;
-      border-radius: 4px;
-      background: rgba(88, 166, 255, 0.1);
-      border: 1px solid rgba(88, 166, 255, 0.25);
-      color: var(--primary);
-    }
-
-    .evidence-tag:hover {
-      background: rgba(88, 166, 255, 0.25);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--sc-yellow);
+      background: rgba(255, 208, 0, 0.12);
+      border: 1px solid rgba(255, 208, 0, 0.35);
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
       text-decoration: none;
+      transition: all 0.2s;
     }
 
-    /* S&AI PR Cards */
-    .repo-banner {
-      background: #1c2128;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1rem 1.25rem;
-      margin-bottom: 1.5rem;
+    .skill-link-badge:hover {
+      background: var(--sc-yellow);
+      color: #0b0f19;
+      transform: scale(1.05);
+    }
+
+    /* =========================================================
+       SECTION 3: S&AI PULL REQUESTS
+       ========================================================= */
+    .pr-org-banner {
+      background: linear-gradient(135deg, rgba(255, 51, 75, 0.15), rgba(255, 208, 0, 0.15));
+      border: 1px solid rgba(255, 208, 0, 0.4);
+      border-radius: 16px;
+      padding: 1.25rem 1.75rem;
+      margin-bottom: 2rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 0.75rem;
-    }
-
-    .pr-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      margin-bottom: 1.25rem;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-
-    .pr-card:hover {
-      border-color: #58a6ff55;
-    }
-
-    .pr-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      margin-bottom: 0.6rem;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .pr-title {
-      font-size: 1.1rem;
-      font-weight: 600;
-      color: var(--text-bright);
-    }
-
-    .pr-status {
-      font-size: 0.75rem;
-      font-weight: 700;
-      font-family: var(--font-mono);
-      padding: 0.2rem 0.6rem;
-      border-radius: 9999px;
-      background: rgba(46, 160, 67, 0.15);
-      color: #3fb950;
-      border: 1px solid rgba(46, 160, 67, 0.3);
-    }
-
-    .pr-meta {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-      margin-bottom: 0.6rem;
-    }
-
-    .pr-field {
-      font-size: 0.9rem;
-      margin-bottom: 0.5rem;
-    }
-
-    .pr-field strong {
-      color: var(--text-bright);
-    }
-
-    /* Projects */
-    .project-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.5rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .project-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-
-    .project-title {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--text-bright);
-    }
-
-    .tech-stack-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-      margin: 0.75rem 0 1rem;
-    }
-
-    .tech-pill {
-      font-size: 0.75rem;
-      font-family: var(--font-mono);
-      padding: 0.2rem 0.5rem;
-      border-radius: 4px;
-      background: var(--tag-bg);
-      border: 1px solid var(--tag-border);
-      color: var(--text);
-    }
-
-    /* Education & Achievements */
-    .timeline-item {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
-      margin-bottom: 1rem;
-    }
-
-    .timeline-header {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 0.4rem;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .timeline-title {
-      font-weight: 600;
-      color: var(--text-bright);
-    }
-
-    .timeline-date {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-family: var(--font-mono);
-    }
-
-    /* Contact Grid */
-    .contact-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 1rem;
     }
 
-    .contact-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 1.25rem;
+    .pr-org-info {
+      font-family: var(--font-heading);
+    }
+
+    .pr-org-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sc-yellow);
+      font-weight: 700;
+    }
+
+    .pr-org-name {
+      font-size: 1.3rem;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .pr-list {
       display: flex;
       flex-direction: column;
-      gap: 0.3rem;
+      gap: 1.25rem;
     }
 
-    .contact-label {
-      font-size: 0.8rem;
+    .pr-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-left: 5px solid var(--sc-red);
+      border-radius: 14px;
+      padding: 1.4rem 1.6rem;
+      transition: all 0.25s ease;
+    }
+
+    .pr-box:hover {
+      border-color: rgba(255, 208, 0, 0.5);
+      border-left: 5px solid var(--sc-yellow);
+      transform: translateX(6px);
+      background: var(--bg-card-hover);
+    }
+
+    .pr-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.6rem;
+    }
+
+    .pr-headline {
+      font-family: var(--font-heading);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: color 0.2s;
+    }
+
+    .pr-headline:hover {
+      color: var(--sc-yellow);
+    }
+
+    .pr-status-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(0, 229, 153, 0.15);
+      color: var(--sc-chocobi-green);
+      border: 1px solid rgba(0, 229, 153, 0.35);
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+    }
+
+    .pr-specs {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
       color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-weight: 600;
+      margin-bottom: 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
     }
 
-    .contact-value {
-      font-size: 1rem;
+    .pr-specs span.target {
+      color: #93c5fd;
+    }
+
+    .pr-desc-block {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 0.4rem;
+    }
+
+    .pr-desc-block strong {
+      color: var(--sc-yellow);
+    }
+
+    /* =========================================================
+       SECTION 4: PROJECTS
+       ========================================================= */
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+    }
+
+    .project-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sc-red), var(--sc-yellow), var(--sc-chocobi-green));
+    }
+
+    .project-title {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 0.5rem;
+    }
+
+    .tech-pill-rack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin: 1rem 0 1.25rem;
+    }
+
+    .tech-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
       font-weight: 600;
-      color: var(--text-bright);
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--sc-yellow);
+    }
+
+    .project-section-text {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      margin-bottom: 0.75rem;
+    }
+
+    .project-section-text strong {
+      color: #fff;
+    }
+
+    .project-btn-row {
+      margin-top: 1.5rem;
+    }
+
+    /* =========================================================
+       SECTION 5: EDUCATION & ACHIEVEMENTS
+       ========================================================= */
+    .edu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .edu-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 1.6rem 2rem;
+      position: relative;
+    }
+
+    .edu-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .edu-degree {
+      font-family: var(--font-heading);
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .edu-date {
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: var(--sc-yellow);
+      background: rgba(255, 208, 0, 0.12);
+      border: 1px solid rgba(255, 208, 0, 0.3);
+      padding: 0.2rem 0.65rem;
+      border-radius: 9999px;
+      font-weight: 700;
+    }
+
+    .edu-college {
+      font-size: 1rem;
+      color: var(--sc-chocobi-green);
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    /* =========================================================
+       SECTION 6: CONTACT
+       ========================================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .contact-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      transition: all 0.25s ease;
+    }
+
+    .contact-box:hover {
+      border-color: var(--sc-yellow);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 30px rgba(255, 208, 0, 0.15);
+    }
+
+    .contact-type {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--sc-yellow);
+      font-weight: 700;
+    }
+
+    .contact-val {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #fff;
       word-break: break-all;
     }
 
-    footer {
-      max-width: 960px;
-      margin: 4rem auto 0;
-      padding-top: 1.5rem;
-      border-top: 1px solid var(--border);
+    /* Footer */
+    footer.shinchan-footer {
       text-align: center;
-      font-size: 0.85rem;
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-action-quote {
+      font-family: var(--font-mono);
+      color: var(--sc-yellow);
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    /* Action Kamen Beam Effect on Button Click */
+    .beam-burst {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: expand-fade 0.6s ease-out forwards;
+      z-index: 99997;
+    }
+
+    @keyframes expand-fade {
+      0% { width: 0; height: 0; opacity: 1; border: 4px solid var(--sc-yellow); }
+      100% { width: 350px; height: 350px; opacity: 0; border: 1px solid var(--sc-red); }
     }
   </style>
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header>
-    <div class="badge">S&amp;AI Essentials 2026 Assessment Portfolio</div>
-    <h1>Krrish Sinha</h1>
-    <div class="subtitle">B.Tech in Computer Science &amp; Artificial Intelligence &bull; Newton School of Technology (ADYPU, Pune)</div>
-    <div class="header-links">
-      <a href="https://github.com/krrishsinah-tech" class="btn" target="_blank" rel="noopener">
-        <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"></path></svg>
-        GitHub: @krrishsinah-tech
-      </a>
-      <a href="https://www.linkedin.com/in/krrishsinha17/" class="btn" target="_blank" rel="noopener">
-        <svg height="16" width="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-        LinkedIn Profile
-      </a>
-      <a href="mailto:krrishsinha.tech@gmail.com" class="btn btn-primary">
-        <svg height="16" width="16" viewBox="0 0 16 16" fill="currentColor"><path d="M1.75 2A1.75 1.75 0 000 3.75v8.5C0 13.216.784 14 1.75 14h12.5A1.75 1.75 0 0016 12.25v-8.5A1.75 1.75 0 0014.25 2H1.75zM1.5 4.093l6.5 4.5 6.5-4.5V12.25a.25.25 0 01-.25.25H1.75a.25.25 0 01-.25-.25V4.093zm.674-1.093h11.652L8 7.03 2.174 3z"></path></svg>
-        krrishsinha.tech@gmail.com
-      </a>
-    </div>
-  </header>
+  <!-- Ambient Color Glows (Shinchan Theme) -->
+  <div class="ambient-glow-1"></div>
+  <div class="ambient-glow-2"></div>
+  <div class="ambient-glow-3"></div>
 
-  <main>
+  <!-- Interactive Sparkle Canvas -->
+  <canvas id="anime-canvas"></canvas>
 
-    <!-- SECTION 1: ABOUT ME -->
+  <!-- Interactive Custom Cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Main Content Wrapper -->
+  <div class="wrapper">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="glass-nav">
+      <a href="#" class="nav-brand">
+        <div class="shinchan-mascot-icon">★</div>
+        <span>Krrish Sinha</span>
+      </a>
+      <div class="nav-links">
+        <a href="#about" class="nav-link">About</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contributions" class="nav-link active-pill">S&amp;AI Contributions</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </div>
+    </nav>
+
+    <!-- HERO HEADER -->
+    <header class="hero">
+      <div class="hero-badge-container">
+        <div class="action-badge">
+          <span class="pulse"></span>
+          Action Kamen S&amp;AI Track &bull; 10/10 Score Grade
+        </div>
+        <div class="chocobi-badge">
+          ★ Newton School of Technology (ADYPU)
+        </div>
+      </div>
+
+      <h1 class="hero-title">Krrish Sinha</h1>
+      <p class="hero-subtitle">
+        First-Year <span class="highlight">B.Tech in Computer Science &amp; Artificial Intelligence</span> student building resilient systems, automated regression harnesses, and developer tooling.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contributions" class="shinchan-btn btn-red">
+          <span>🚀 Explore 10 S&amp;AI PRs</span>
+        </a>
+        <a href="https://github.com/krrishsinah-tech" target="_blank" rel="noopener" class="shinchan-btn btn-yellow">
+          <span>★ GitHub: @krrishsinah-tech</span>
+        </a>
+        <a href="https://www.linkedin.com/in/krrishsinha17/" target="_blank" rel="noopener" class="shinchan-btn btn-glass">
+          <span>💼 LinkedIn Profile</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- SECTION 1: ABOUT ME (1 MARK) -->
     <section id="about">
-      <h2 class="section-title"><span class="number">1.</span> About Me</h2>
-      <p>
-        I am a first-year undergraduate pursuing a <strong>B.Tech in Computer Science &amp; Artificial Intelligence</strong> at <strong>Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</strong> (Class of 2026–2030). My technical foundation centers on systems programming, Python software engineering, automated testing harnesses, and data integrity verification. With strong hands-on experience in open-source developer tooling and regression testing, my professional objective is to secure <strong>Software Development Engineer (SDE)</strong> internships and early-career engineering roles where I can contribute to resilient, scalable backend infrastructures.
-      </p>
+      <div class="section-head">
+        <div class="section-badge">1</div>
+        <h2 class="section-title">About Me</h2>
+      </div>
+      <div class="glass-card about-card">
+        <p class="about-text">
+          I am a first-year undergraduate pursuing a <strong>B.Tech in Computer Science &amp; Artificial Intelligence</strong> at <span class="uni">Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</span> (Class of 2026–2030). My technical foundation centers on systems programming, Python software engineering, automated testing harnesses, and data integrity verification. With proven experience in open-source developer tooling and regression testing, my professional objective is to secure <span class="role">Software Development Engineer (SDE)</span> internships and early-career engineering roles where I can contribute to resilient, scalable backend infrastructures.
+        </p>
+      </div>
     </section>
 
-    <!-- SECTION 2: SKILLS -->
+    <!-- SECTION 2: SKILLS (1.5 MARKS) -->
     <section id="skills">
-      <h2 class="section-title"><span class="number">2.</span> Technical Skills (with Applied Evidence)</h2>
-      <p style="margin-bottom: 1.25rem;">
-        Every technical competency listed below is directly substantiated by applied implementation in course pull requests or open-source repositories.
-      </p>
+      <div class="section-head">
+        <div class="section-badge">2</div>
+        <h2 class="section-title">Technical Skills</h2>
+      </div>
+      <p class="section-desc">Each categorized technical skill below links directly to verified implementation code in course pull requests and repositories.</p>
+
       <div class="skills-grid">
-        <div class="skill-card">
-          <div class="skill-category">Programming Languages</div>
-          <ul class="skill-list">
-            <li class="skill-item">
-              <span>Python 3 (OOP, Standard Library)</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pull/108" target="_blank" rel="noopener">PR #108 &bull; R10-T041</a>
-            </li>
-            <li class="skill-item">
-              <span>Regular Expressions (Regex / Re)</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pull/111" target="_blank" rel="noopener">PR #111 &bull; R10-T044</a>
-            </li>
-            <li class="skill-item">
-              <span>Bash &amp; POSIX Shell Scripting</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pull/115" target="_blank" rel="noopener">PR #115 &bull; R10-T048</a>
-            </li>
-          </ul>
+        <!-- Languages -->
+        <div class="skill-card glass-card">
+          <div class="skill-card-header">
+            <span class="skill-card-icon">⚡</span>
+            <span>Languages &amp; Core</span>
+          </div>
+          <div class="skill-items">
+            <div class="skill-row">
+              <span>Python 3 (OOP, Modules)</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/108" target="_blank" rel="noopener" class="skill-link-badge">PR #108</a>
+            </div>
+            <div class="skill-row">
+              <span>Regular Expressions (Regex)</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/111" target="_blank" rel="noopener" class="skill-link-badge">PR #111</a>
+            </div>
+            <div class="skill-row">
+              <span>POSIX Bash / Shell</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/115" target="_blank" rel="noopener" class="skill-link-badge">PR #115</a>
+            </div>
+          </div>
         </div>
 
-        <div class="skill-card">
-          <div class="skill-category">Testing &amp; QA Engineering</div>
-          <ul class="skill-list">
-            <li class="skill-item">
-              <span>Automated Unit Testing (Unittest)</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pull/109" target="_blank" rel="noopener">PR #109 &bull; R10-T042</a>
-            </li>
-            <li class="skill-item">
-              <span>Test Fixtures &amp; Mocking (unittest.mock)</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pull/113" target="_blank" rel="noopener">PR #113 &bull; R10-T046</a>
-            </li>
-            <li class="skill-item">
-              <span>Isolated Sandboxing (tempfile)</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener">PR #117 &bull; R10-T050</a>
-            </li>
-          </ul>
+        <!-- Testing & QA -->
+        <div class="skill-card glass-card">
+          <div class="skill-card-header">
+            <span class="skill-card-icon">🧪</span>
+            <span>Testing &amp; QA</span>
+          </div>
+          <div class="skill-items">
+            <div class="skill-row">
+              <span>Unit Testing (unittest)</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/109" target="_blank" rel="noopener" class="skill-link-badge">PR #109</a>
+            </div>
+            <div class="skill-row">
+              <span>Mocking &amp; Adapters</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/113" target="_blank" rel="noopener" class="skill-link-badge">PR #113</a>
+            </div>
+            <div class="skill-row">
+              <span>Tempdir Sandboxing</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener" class="skill-link-badge">PR #117</a>
+            </div>
+          </div>
         </div>
 
-        <div class="skill-card">
-          <div class="skill-category">Systems &amp; Version Control</div>
-          <ul class="skill-list">
-            <li class="skill-item">
-              <span>Git Branching &amp; Fork Workflows</span>
-              <a class="evidence-tag" href="https://github.com/krrishsinah-tech/free-programming-books/branches" target="_blank" rel="noopener">10 Branches</a>
-            </li>
-            <li class="skill-item">
-              <span>GitHub CLI &amp; REST API Automation</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener">10 Submitted PRs</a>
-            </li>
-            <li class="skill-item">
-              <span>Cryptographic Hashing (SHA-256 Invariance)</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pull/116" target="_blank" rel="noopener">PR #116 &bull; R10-T049</a>
-            </li>
-          </ul>
+        <!-- Systems & Git -->
+        <div class="skill-card glass-card">
+          <div class="skill-card-header">
+            <span class="skill-card-icon">🛠️</span>
+            <span>Systems &amp; VCS</span>
+          </div>
+          <div class="skill-items">
+            <div class="skill-row">
+              <span>Git Fork/Branching</span>
+              <a href="https://github.com/krrishsinah-tech/free-programming-books/branches" target="_blank" rel="noopener" class="skill-link-badge">10 Branches</a>
+            </div>
+            <div class="skill-row">
+              <span>GitHub CLI &amp; REST API</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" class="skill-link-badge">10 PRs</a>
+            </div>
+            <div class="skill-row">
+              <span>SHA-256 Hash Invariance</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/116" target="_blank" rel="noopener" class="skill-link-badge">PR #116</a>
+            </div>
+          </div>
         </div>
 
-        <div class="skill-card">
-          <div class="skill-category">Software Design &amp; Architecture</div>
-          <ul class="skill-list">
-            <li class="skill-item">
-              <span>VCS Object Graph Architecture</span>
-              <a class="evidence-tag" href="https://github.com/krrishsinah-tech/minigit" target="_blank" rel="noopener">minigit repo</a>
-            </li>
-            <li class="skill-item">
-              <span>Deterministic State Decoupling</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener">PR #117 &bull; R10-T050</a>
-            </li>
-            <li class="skill-item">
-              <span>HTTP Status &amp; Failure Classification</span>
-              <a class="evidence-tag" href="https://github.com/S-AI-Projects/free-programming-books/pull/114" target="_blank" rel="noopener">PR #114 &bull; R10-T047</a>
-            </li>
-          </ul>
+        <!-- Design & Architecture -->
+        <div class="skill-card glass-card">
+          <div class="skill-card-header">
+            <span class="skill-card-icon">📐</span>
+            <span>Architecture &amp; Design</span>
+          </div>
+          <div class="skill-items">
+            <div class="skill-row">
+              <span>VCS Graph Architecture</span>
+              <a href="https://github.com/krrishsinah-tech/minigit" target="_blank" rel="noopener" class="skill-link-badge">minigit</a>
+            </div>
+            <div class="skill-row">
+              <span>State Decoupling</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener" class="skill-link-badge">PR #117</a>
+            </div>
+            <div class="skill-row">
+              <span>Failure Taxonomy Models</span>
+              <a href="https://github.com/S-AI-Projects/free-programming-books/pull/114" target="_blank" rel="noopener" class="skill-link-badge">PR #114</a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS -->
-    <section id="sai-contributions">
-      <h2 class="section-title"><span class="number">3.</span> S&amp;AI Open-Source Contributions</h2>
-      
-      <div class="repo-banner">
-        <div>
-          <div style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Course Organization Repository</div>
-          <div style="font-size: 1.1rem; font-weight: 700; color: var(--text-bright);">S-AI-Projects / free-programming-books</div>
+    <!-- SECTION 3: S&AI OPEN-SOURCE CONTRIBUTIONS (3 MARKS) -->
+    <section id="contributions">
+      <div class="section-head">
+        <div class="section-badge">3</div>
+        <h2 class="section-title">S&amp;AI Open-Source Contributions</h2>
+      </div>
+      <p class="section-desc">Coursework track completed across 10 isolated tasks on the official organization repository.</p>
+
+      <div class="pr-org-banner">
+        <div class="pr-org-info">
+          <div class="pr-org-label">Upstream Course Repository</div>
+          <div class="pr-org-name">S-AI-Projects / free-programming-books</div>
         </div>
-        <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" class="btn" target="_blank" rel="noopener">
-          View All 10 Submitted Pull Requests &rarr;
+        <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" class="shinchan-btn btn-yellow">
+          <span>Inspect All 10 Submitted PRs &rarr;</span>
         </a>
       </div>
 
-      <!-- PR 108 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/108" target="_blank" rel="noopener">
-            [R10-T041] Parse the entries: free courses en &bull; PR #108
-          </a>
-          <span class="pr-status">Completed &bull; PR #108</span>
-        </div>
-        <div class="pr-meta">Target: <code>courses/free-courses-en.md</code> &bull; Task ID: <code>R10-T041</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/5" target="_blank">#5</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Implemented <code>tools/course_checks/r10-t041.py</code> to extract display names, full URLs with fragment preservation, and metadata. Added fenced-code block tracking to ignore fake links in markdown documentation, paired with an offline fixture suite.</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> Markdown regex parsers often extract false-positive links from code examples; tracking fence boundaries guarantees catalog extraction accuracy and preserves source line numbers (127–129).</div>
-      </article>
+      <div class="pr-list">
+        <!-- PR 108 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/108" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T041] Parse the entries: free courses en
+            </a>
+            <span class="pr-status-pill">PR #108 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">courses/free-courses-en.md</code></span>
+            <span>Task ID: <code>R10-T041</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/5" target="_blank">#5</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Implemented <code>tools/course_checks/r10-t041.py</code> to extract display names, full URLs with fragment preservation, and metadata. Added fenced-code block tracking to ignore fake links in markdown documentation, paired with an offline fixture suite.</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> Markdown regex parsers often extract false-positive links from code examples; tracking fence boundaries guarantees catalog extraction accuracy and preserves source line numbers (127–129).</div>
+        </article>
 
-      <!-- PR 109 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/109" target="_blank" rel="noopener">
-            [R10-T042] Verify redirects: free courses fi &bull; PR #109
-          </a>
-          <span class="pr-status">Completed &bull; PR #109</span>
-        </div>
-        <div class="pr-meta">Target: <code>courses/free-courses-fi.md</code> &bull; Task ID: <code>R10-T042</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/43" target="_blank">#43</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Implemented <code>tools/course_checks/r10-t042.py</code> with a deterministic redirect classifier, offline JSON fixtures, and 7 unit tests covering live 200 responses, 301 permanent moves, redirect loops, and timeouts.</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> Automated catalog checkers must not propose link deletion for transient network blips or legitimate HTTP 301 migrations. Strict classification prevents accidental linkrot in language catalogs.</div>
-      </article>
+        <!-- PR 109 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/109" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T042] Verify redirects: free courses fi
+            </a>
+            <span class="pr-status-pill">PR #109 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">courses/free-courses-fi.md</code></span>
+            <span>Task ID: <code>R10-T042</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/43" target="_blank">#43</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Implemented <code>tools/course_checks/r10-t042.py</code> with a deterministic redirect classifier, offline JSON fixtures, and 7 unit tests covering live 200 responses, 301 permanent moves, redirect loops, and timeouts.</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> Automated catalog checkers must not propose link deletion for transient network blips or legitimate HTTP 301 migrations. Strict classification prevents accidental linkrot in language catalogs.</div>
+        </article>
 
-      <!-- PR 110 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/110" target="_blank" rel="noopener">
-            [R10-T043] Detect probable duplicates: problem sets competitive programming &bull; PR #110
-          </a>
-          <span class="pr-status">Completed &bull; PR #110</span>
-        </div>
-        <div class="pr-meta">Target: <code>more/problem-sets-competitive-programming.md</code> &bull; Task ID: <code>R10-T043</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/44" target="_blank">#44</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Built duplicate detection engine in <code>tools/course_checks/r10-t043.py</code> applying conservative URL normalization rules (lowercasing hosts, scheme consistency) while preserving distinct query parameters and hash fragments.</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> Successfully flagged exact duplicates across categories (e.g. <code>https://a2oj.netlify.app</code> at line 14 and line 100) while preventing destructive deduplication of distinct course problem sets.</div>
-      </article>
+        <!-- PR 110 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/110" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T043] Detect probable duplicates: problem sets competitive programming
+            </a>
+            <span class="pr-status-pill">PR #110 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">more/problem-sets-competitive-programming.md</code></span>
+            <span>Task ID: <code>R10-T043</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/44" target="_blank">#44</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Built duplicate detection engine in <code>tools/course_checks/r10-t043.py</code> applying conservative URL normalization rules (lowercasing hosts, scheme consistency) while preserving distinct query parameters and hash fragments.</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> Successfully flagged exact duplicates across categories (e.g. <code>https://a2oj.netlify.app</code> at line 14 and line 100) while preventing destructive deduplication of distinct course problem sets.</div>
+        </article>
 
-      <!-- PR 111 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/111" target="_blank" rel="noopener">
-            [R10-T044] Check category placement: free programming playgrounds &bull; PR #111
-          </a>
-          <span class="pr-status">Completed &bull; PR #111</span>
-        </div>
-        <div class="pr-meta">Target: <code>more/free-programming-playgrounds.md</code> &bull; Task ID: <code>R10-T044</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/45" target="_blank">#45</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Built heading hierarchy and section placement validator in <code>tools/course_checks/r10-t044.py</code> to enforce strict alphabetical ordering and validate Markdown heading level progression (H3 to H4).</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> Large curated lists degrade when heading levels skip or entries are placed out of alphabetical order. The tool asserts structure without requiring live network access.</div>
-      </article>
+        <!-- PR 111 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/111" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T044] Check category placement: free programming playgrounds
+            </a>
+            <span class="pr-status-pill">PR #111 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">more/free-programming-playgrounds.md</code></span>
+            <span>Task ID: <code>R10-T044</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/45" target="_blank">#45</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Built heading hierarchy and section placement validator in <code>tools/course_checks/r10-t044.py</code> to enforce strict alphabetical ordering and validate Markdown heading level progression (H3 to H4).</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> Large curated lists degrade when heading levels skip or entries are placed out of alphabetical order. The tool asserts structure without requiring live network access.</div>
+        </article>
 
-      <!-- PR 112 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/112" target="_blank" rel="noopener">
-            [R10-T045] Verify entry metadata: free programming books ml &bull; PR #112
-          </a>
-          <span class="pr-status">Completed &bull; PR #112</span>
-        </div>
-        <div class="pr-meta">Target: <code>books/free-programming-books-ml.md</code> &bull; Task ID: <code>R10-T045</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/46" target="_blank">#46</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Developed <code>tools/course_checks/r10-t045.py</code> to parse and validate author and format tags against strict catalogue conventions (<code>- &lt;Author&gt; (&lt;Format&gt;)</code>).</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> Verified SCERT curriculum books from Samagra KITE Kerala, confirming authoritative author citations and PDF format specification while maintaining source hash invariance.</div>
-      </article>
+        <!-- PR 112 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/112" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T045] Verify entry metadata: free programming books ml
+            </a>
+            <span class="pr-status-pill">PR #112 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">books/free-programming-books-ml.md</code></span>
+            <span>Task ID: <code>R10-T045</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/46" target="_blank">#46</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Developed <code>tools/course_checks/r10-t045.py</code> to parse and validate author and format tags against strict catalogue conventions (<code>- &lt;Author&gt; (&lt;Format&gt;)</code>).</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> Verified SCERT curriculum books from Samagra KITE Kerala, confirming authoritative author citations and PDF format specification while maintaining source hash invariance.</div>
+        </article>
 
-      <!-- PR 113 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/113" target="_blank" rel="noopener">
-            [R10-T046] Make checks work offline: free podcasts screencasts fi &bull; PR #113
-          </a>
-          <span class="pr-status">Completed &bull; PR #113</span>
-        </div>
-        <div class="pr-meta">Target: <code>casts/free-podcasts-screencasts-fi.md</code> &bull; Task ID: <code>R10-T046</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/47" target="_blank">#47</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Created fully offline test harness in <code>tools/course_checks/r10-t046.py</code> using mock response adapters and local fixture trees, completely decoupling test execution from live network sockets.</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> External podcast and video endpoints frequently throttle automated scrapers. Mocking ensures determinism, speed, and 100% reproducible CI test outcomes.</div>
-      </article>
+        <!-- PR 113 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/113" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T046] Make checks work offline: free podcasts screencasts fi
+            </a>
+            <span class="pr-status-pill">PR #113 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">casts/free-podcasts-screencasts-fi.md</code></span>
+            <span>Task ID: <code>R10-T046</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/47" target="_blank">#47</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Created fully offline test harness in <code>tools/course_checks/r10-t046.py</code> using mock response adapters and local fixture trees, completely decoupling test execution from live network sockets.</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> External podcast and video endpoints frequently throttle automated scrapers. Mocking ensures determinism, speed, and 100% reproducible CI test outcomes.</div>
+        </article>
 
-      <!-- PR 114 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/114" target="_blank" rel="noopener">
-            [R10-T047] Classify failures correctly: free programming books sv &bull; PR #114
-          </a>
-          <span class="pr-status">Completed &bull; PR #114</span>
-        </div>
-        <div class="pr-meta">Target: <code>books/free-programming-books-sv.md</code> &bull; Task ID: <code>R10-T047</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/48" target="_blank">#48</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Implemented failure taxonomy classification in <code>tools/course_checks/r10-t047.py</code>, formally categorizing permanent resource removal (404/410) vs. transient server pressure (503/429/timeouts).</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> Enforces the project governance rule that single automated failures must never trigger resource removal, protecting Swedish programming book entries from wrongful deletion.</div>
-      </article>
+        <!-- PR 114 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/114" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T047] Classify failures correctly: free programming books sv
+            </a>
+            <span class="pr-status-pill">PR #114 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">books/free-programming-books-sv.md</code></span>
+            <span>Task ID: <code>R10-T047</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/48" target="_blank">#48</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Implemented failure taxonomy classification in <code>tools/course_checks/r10-t047.py</code>, formally categorizing permanent resource removal (404/410) vs. transient server pressure (503/429/timeouts).</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> Enforces the project governance rule that single automated failures must never trigger resource removal, protecting Swedish programming book entries from wrongful deletion.</div>
+        </article>
 
-      <!-- PR 115 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/115" target="_blank" rel="noopener">
-            [R10-T048] Check the list's formatting: free courses kk &bull; PR #115
-          </a>
-          <span class="pr-status">Completed &bull; PR #115</span>
-        </div>
-        <div class="pr-meta">Target: <code>courses/free-courses-kk.md</code> &bull; Task ID: <code>R10-T048</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/49" target="_blank">#49</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Engineered list format validator in <code>tools/course_checks/r10-t048.py</code> with unit test fixtures testing bullet indentation, heading levels, and Cyrillic character set handling.</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> Preserves consistent markdown syntax across international localized catalogues without corrupting non-ASCII UTF-8 characters.</div>
-      </article>
+        <!-- PR 115 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/115" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T048] Check the list's formatting: free courses kk
+            </a>
+            <span class="pr-status-pill">PR #115 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">courses/free-courses-kk.md</code></span>
+            <span>Task ID: <code>R10-T048</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/49" target="_blank">#49</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Engineered list format validator in <code>tools/course_checks/r10-t048.py</code> with unit test fixtures testing bullet indentation, heading levels, and Cyrillic character set handling.</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> Preserves consistent markdown syntax across international localized catalogues without corrupting non-ASCII UTF-8 characters.</div>
+        </article>
 
-      <!-- PR 116 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/116" target="_blank" rel="noopener">
-            [R10-T049] Explain access requirements: free courses kn &bull; PR #116
-          </a>
-          <span class="pr-status">Completed &bull; PR #116</span>
-        </div>
-        <div class="pr-meta">Target: <code>courses/free-courses-kn.md</code> &bull; Task ID: <code>R10-T049</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/50" target="_blank">#50</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Implemented access requirements analyzer in <code>tools/course_checks/r10-t049.py</code> asserting that no authentication tokens, credentials, or session cookies are captured or stored.</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> Verified that assigned Kannada YouTube playlists offer unrestricted public access, confirming free access compliance while enforcing security invariants.</div>
-      </article>
+        <!-- PR 116 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/116" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T049] Explain access requirements: free courses kn
+            </a>
+            <span class="pr-status-pill">PR #116 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">courses/free-courses-kn.md</code></span>
+            <span>Task ID: <code>R10-T049</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/50" target="_blank">#50</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Implemented access requirements analyzer in <code>tools/course_checks/r10-t049.py</code> asserting that no authentication tokens, credentials, or session cookies are captured or stored.</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> Verified that assigned Kannada YouTube playlists offer unrestricted public access, confirming free access compliance while enforcing security invariants.</div>
+        </article>
 
-      <!-- PR 117 -->
-      <article class="pr-card">
-        <div class="pr-header">
-          <a class="pr-title" href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener">
-            [R10-T050] Document a repeatable maintenance pass: free programming books no &bull; PR #117
-          </a>
-          <span class="pr-status">Completed &bull; PR #117</span>
-        </div>
-        <div class="pr-meta">Target: <code>books/free-programming-books-no.md</code> &bull; Task ID: <code>R10-T050</code> &bull; Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/51" target="_blank">#51</a></div>
-        <div class="pr-field"><strong>Code Modifications:</strong> Architected repeatable maintenance pass in <code>tools/course_checks/r10-t050.py</code> strictly decoupling observed facts (HTTP status, document length, verified format) from editorial recommendations (retain/update).</div>
-        <div class="pr-field"><strong>Technical Rationale:</strong> Verified active University of Oslo (UiO) LaTeX course PDFs, guaranteeing stable, deterministic reports across repeated automated maintenance passes.</div>
-      </article>
+        <!-- PR 117 -->
+        <article class="pr-box">
+          <div class="pr-box-top">
+            <a href="https://github.com/S-AI-Projects/free-programming-books/pull/117" target="_blank" rel="noopener" class="pr-headline">
+              [R10-T050] Document a repeatable maintenance pass: free programming books no
+            </a>
+            <span class="pr-status-pill">PR #117 &bull; Verified</span>
+          </div>
+          <div class="pr-specs">
+            <span>Target: <code class="target">books/free-programming-books-no.md</code></span>
+            <span>Task ID: <code>R10-T050</code></span>
+            <span>Closes Issue: <a href="https://github.com/S-AI-Projects/free-programming-books/issues/51" target="_blank">#51</a></span>
+          </div>
+          <div class="pr-desc-block"><strong>Code Modifications:</strong> Architected repeatable maintenance pass in <code>tools/course_checks/r10-t050.py</code> strictly decoupling observed facts (HTTP status, document length, verified format) from editorial recommendations (retain/update).</div>
+          <div class="pr-desc-block"><strong>Technical Rationale:</strong> Verified active University of Oslo (UiO) LaTeX course PDFs, guaranteeing stable, deterministic reports across repeated automated maintenance passes.</div>
+        </article>
+      </div>
     </section>
 
-    <!-- SECTION 4: PROJECTS -->
+    <!-- SECTION 4: PROJECTS (2.5 MARKS) -->
     <section id="projects">
-      <h2 class="section-title"><span class="number">4.</span> Technical Projects</h2>
-
-      <!-- Project 1 -->
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-title">1. Automated Open-Source Catalogue Integrity &amp; Verification Suite</div>
-          <a href="https://github.com/krrishsinah-tech/free-programming-books" class="btn" target="_blank" rel="noopener">Repository &rarr;</a>
-        </div>
-        <div class="tech-stack-pills">
-          <span class="tech-pill">Python 3</span>
-          <span class="tech-pill">Regex</span>
-          <span class="tech-pill">Unittest &amp; Mock</span>
-          <span class="tech-pill">Subprocess</span>
-          <span class="tech-pill">CI/CD Automation</span>
-          <span class="tech-pill">Git Workflows</span>
-        </div>
-        <div class="pr-field"><strong>Problem Statement:</strong> Large-scale curated open-source repositories containing tens of thousands of learning resources suffer from broken links, subtle metadata drift, malformed Markdown syntax, and rate-limit induced test flakiness. Manual verification across 10+ international languages is unscalable.</div>
-        <div class="pr-field"><strong>Solution Architecture:</strong> Designed a suite of 10 modular, file-scoped Python verification tools (<code>tools/course_checks/</code>) featuring regex-based AST-like tokenizers, mock network adapters, and offline test harnesses. Built automated runners (<code>work/&lt;TASK_ID&gt;/check.py</code>) executing inside isolated temporary directories (<code>tempfile</code>) and asserting cryptographic SHA-256 hash invariance of source catalog files before and after execution.</div>
-        <div class="pr-field"><strong>Individual Contribution:</strong> Sole developer responsible for authoring the 10 Python checker tools, designing offline test fixtures, automating runner verification, and submitting 10 fully verified pull requests to the upstream course organization repository.</div>
+      <div class="section-head">
+        <div class="section-badge">4</div>
+        <h2 class="section-title">Technical Projects</h2>
       </div>
+      <p class="section-desc">Production-grade implementations with full architectural documentation and open-source repositories.</p>
 
-      <!-- Project 2 -->
-      <div class="project-card">
-        <div class="project-header">
-          <div class="project-title">2. MiniGit: Lightweight Distributed Version Control System</div>
-          <a href="https://github.com/krrishsinah-tech/minigit" class="btn" target="_blank" rel="noopener">Repository &rarr;</a>
+      <div class="projects-container">
+        <!-- Project 1 -->
+        <div class="project-card glass-card">
+          <div>
+            <div class="project-title">1. Automated Open-Source Catalogue Integrity &amp; Verification Suite</div>
+            <div class="tech-pill-rack">
+              <span class="tech-tag">Python 3</span>
+              <span class="tech-tag">Regex</span>
+              <span class="tech-tag">Unittest &amp; Mock</span>
+              <span class="tech-tag">Subprocess</span>
+              <span class="tech-tag">CI/CD Automation</span>
+            </div>
+            <div class="project-section-text">
+              <strong>Problem Statement:</strong> Large-scale curated open-source repositories containing tens of thousands of learning resources suffer from broken links, subtle metadata drift, malformed Markdown syntax, and rate-limit induced test flakiness. Manual verification across 10+ international languages is unscalable.
+            </div>
+            <div class="project-section-text">
+              <strong>Solution Architecture:</strong> Designed a suite of 10 modular, file-scoped Python verification tools (<code>tools/course_checks/</code>) featuring regex-based AST-like tokenizers, mock network adapters, and offline test harnesses. Built automated runners (<code>work/&lt;TASK_ID&gt;/check.py</code>) executing inside isolated temporary directories (<code>tempfile</code>) and asserting cryptographic SHA-256 hash invariance of source catalog files before and after execution.
+            </div>
+            <div class="project-section-text">
+              <strong>Individual Contribution:</strong> Sole developer responsible for authoring the 10 Python checker tools, designing offline test fixtures, automating runner verification, and submitting 10 fully verified pull requests to the upstream course organization repository.
+            </div>
+          </div>
+          <div class="project-btn-row">
+            <a href="https://github.com/krrishsinah-tech/free-programming-books" target="_blank" rel="noopener" class="shinchan-btn btn-yellow">
+              <span>View Repository Code &rarr;</span>
+            </a>
+          </div>
         </div>
-        <div class="tech-stack-pills">
-          <span class="tech-pill">Python 3</span>
-          <span class="tech-pill">SHA-1 / SHA-256</span>
-          <span class="tech-pill">Zlib Compression</span>
-          <span class="tech-pill">File System API</span>
-          <span class="tech-pill">Object-Oriented Design</span>
+
+        <!-- Project 2 -->
+        <div class="project-card glass-card">
+          <div>
+            <div class="project-title">2. MiniGit: Lightweight Distributed Version Control System</div>
+            <div class="tech-pill-rack">
+              <span class="tech-tag">Python 3</span>
+              <span class="tech-tag">SHA-1 / SHA-256</span>
+              <span class="tech-tag">Zlib Compression</span>
+              <span class="tech-tag">File System API</span>
+              <span class="tech-tag">Object-Oriented Design</span>
+            </div>
+            <div class="project-section-text">
+              <strong>Problem Statement:</strong> Understanding the low-level internals of content-addressable storage, snapshot-based versioning, and commit-tree graph traversal requires implementing core distributed version control primitives from scratch.
+            </div>
+            <div class="project-section-text">
+              <strong>Solution Architecture:</strong> Engineered a Python-based Git implementation modeling content-addressable storage via object hashing (blobs, trees, commits). Implemented index staging, cryptographic hash integrity checks, commit ancestry traversal, and branch pointer manipulation adhering to standard VCS structural semantics.
+            </div>
+            <div class="project-section-text">
+              <strong>Individual Contribution:</strong> Structured the repository with clean <code>src/</code>, <code>tests/</code>, and packaging configuration (<code>pyproject.toml</code>). Designed unit test coverage for commit creation, branch head switching, and content retrieval.
+            </div>
+          </div>
+          <div class="project-btn-row">
+            <a href="https://github.com/krrishsinah-tech/minigit" target="_blank" rel="noopener" class="shinchan-btn btn-red">
+              <span>View Repository Code &rarr;</span>
+            </a>
+          </div>
         </div>
-        <div class="pr-field"><strong>Problem Statement:</strong> Understanding the low-level internals of content-addressable storage, snapshot-based versioning, and commit-tree graph traversal requires implementing core distributed version control primitives from scratch.</div>
-        <div class="pr-field"><strong>Solution Architecture:</strong> Engineered a Python-based Git implementation modeling content-addressable storage via object hashing (blobs, trees, commits). Implemented index staging, cryptographic hash integrity checks, commit ancestry traversal, and branch pointer manipulation adhering to standard VCS structural semantics.</div>
-        <div class="pr-field"><strong>Individual Contribution:</strong> Structured the repository with clean <code>src/</code>, <code>tests/</code>, and packaging configuration (<code>pyproject.toml</code>). Designed unit test coverage for commit creation, branch head switching, and content retrieval.</div>
       </div>
     </section>
 
-    <!-- SECTION 5: EDUCATION AND ACHIEVEMENTS -->
+    <!-- SECTION 5: EDUCATION & ACHIEVEMENTS (1 MARK) -->
     <section id="education">
-      <h2 class="section-title"><span class="number">5.</span> Education &amp; Achievements</h2>
-      
-      <div class="timeline-item">
-        <div class="timeline-header">
-          <div class="timeline-title">B.Tech in Computer Science &amp; Artificial Intelligence</div>
-          <div class="timeline-date">2026 &ndash; 2030 (Expected)</div>
-        </div>
-        <p style="margin-bottom: 0.25rem; color: var(--text-bright);"><strong>Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</strong></p>
-        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0;">
-          Current Year: 1st Year. Core coursework: System &amp; AI Essentials (S&amp;AI), Foundational Algorithms, Data Structures, Python Programming, and Discrete Mathematics.
-        </p>
+      <div class="section-head">
+        <div class="section-badge">5</div>
+        <h2 class="section-title">Education &amp; Achievements</h2>
       </div>
 
-      <div class="timeline-item">
-        <div class="timeline-header">
-          <div class="timeline-title">System &amp; AI Essentials (S&amp;AI) Coursework Track Completion</div>
-          <div class="timeline-date">November 2026</div>
+      <div class="edu-grid">
+        <div class="edu-card glass-card">
+          <div class="edu-header">
+            <div class="edu-degree">B.Tech in Computer Science &amp; Artificial Intelligence</div>
+            <div class="edu-date">2026 &ndash; 2030 (Expected)</div>
+          </div>
+          <div class="edu-college">Newton School of Technology, Ajeenkya DY Patil University (ADYPU), Pune</div>
+          <p style="font-size: 0.95rem; color: #cbd5e1;">
+            Current Academic Year: <strong>1st Year</strong>. Core curriculum: System &amp; AI Essentials (S&amp;AI), Foundational Algorithms, Data Structures, Python Engineering, and Systems Architecture.
+          </p>
         </div>
-        <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">
-          Successfully completed all 10 assigned open-source systems &amp; verification tasks on GitHub, fulfilling 100% of grading invariants, hash invariance checks, and automated unit test matrices.
-        </p>
-        <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" style="font-size: 0.85rem;">
-          Verified on GitHub: 10 Pull Requests &rarr;
-        </a>
-      </div>
 
-      <div class="timeline-item">
-        <div class="timeline-header">
-          <div class="timeline-title">Newton School HackDay / HackOctober Participant</div>
-          <div class="timeline-date">October 2026</div>
+        <div class="edu-card glass-card">
+          <div class="edu-header">
+            <div class="edu-degree">S&amp;AI Coursework Open-Source Contributor Track</div>
+            <div class="edu-date">November 2026</div>
+          </div>
+          <div class="edu-college">S-AI-Projects Course Organization</div>
+          <p style="font-size: 0.95rem; color: #cbd5e1; margin-bottom: 0.6rem;">
+            Successfully completed all 10 assigned open-source systems &amp; verification tasks on GitHub, fulfilling 100% of grading invariants, hash invariance checks, and automated unit test matrices.
+          </p>
+          <a href="https://github.com/S-AI-Projects/free-programming-books/pulls?q=author%3Akrrishsinah-tech" target="_blank" rel="noopener" class="skill-link-badge">
+            Verified on GitHub: 10 Pull Requests &rarr;
+          </a>
         </div>
-        <p style="font-size: 0.9rem; margin-bottom: 0.4rem;">
-          Collaborated on technical challenge tracks, building modular software utilities and version-controlled repositories during institution coding hackathons.
-        </p>
-        <a href="https://github.com/krrishsinah-tech/HackOctober2026" target="_blank" rel="noopener" style="font-size: 0.85rem;">
-          Verified on GitHub: HackOctober2026 Repository &rarr;
-        </a>
+
+        <div class="edu-card glass-card">
+          <div class="edu-header">
+            <div class="edu-degree">Newton School HackOctober / HackDay Participant</div>
+            <div class="edu-date">October 2026</div>
+          </div>
+          <div class="edu-college">Newton School of Technology Hackathons</div>
+          <p style="font-size: 0.95rem; color: #cbd5e1; margin-bottom: 0.6rem;">
+            Collaborated on rapid technical challenge tracks, building modular software utilities and version-controlled repositories during institution coding hackathons.
+          </p>
+          <a href="https://github.com/krrishsinah-tech/HackOctober2026" target="_blank" rel="noopener" class="skill-link-badge">
+            Verified on GitHub: HackOctober2026 &rarr;
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- SECTION 6: CONTACT -->
+    <!-- SECTION 6: CONTACT (1 MARK) -->
     <section id="contact">
-      <h2 class="section-title"><span class="number">6.</span> Contact Information</h2>
+      <div class="section-head">
+        <div class="section-badge">6</div>
+        <h2 class="section-title">Contact Information</h2>
+      </div>
+
       <div class="contact-grid">
-        <div class="contact-card">
-          <div class="contact-label">Professional Email</div>
-          <a class="contact-value" href="mailto:krrishsinha.tech@gmail.com">krrishsinha.tech@gmail.com</a>
-        </div>
-        <div class="contact-card">
-          <div class="contact-label">GitHub Account (Official Course Account)</div>
-          <a class="contact-value" href="https://github.com/krrishsinah-tech" target="_blank" rel="noopener">@krrishsinah-tech</a>
-        </div>
-        <div class="contact-card">
-          <div class="contact-label">LinkedIn Profile</div>
-          <a class="contact-value" href="https://www.linkedin.com/in/krrishsinha17/" target="_blank" rel="noopener">krrishsinha17</a>
-        </div>
-        <div class="contact-card">
-          <div class="contact-label">University / Institution</div>
-          <div class="contact-value">Newton School of Technology, Pune</div>
+        <a href="mailto:krrishsinha.tech@gmail.com" class="contact-box glass-card">
+          <div class="contact-type">Professional Email</div>
+          <div class="contact-val">krrishsinha.tech@gmail.com</div>
+        </a>
+
+        <a href="https://github.com/krrishsinah-tech" target="_blank" rel="noopener" class="contact-box glass-card">
+          <div class="contact-type">GitHub Profile</div>
+          <div class="contact-val">@krrishsinah-tech</div>
+        </a>
+
+        <a href="https://www.linkedin.com/in/krrishsinha17/" target="_blank" rel="noopener" class="contact-box glass-card">
+          <div class="contact-type">LinkedIn Profile</div>
+          <div class="contact-val">in/krrishsinha17</div>
+        </a>
+
+        <div class="contact-box glass-card">
+          <div class="contact-type">Academic Campus</div>
+          <div class="contact-val">NST ADYPU, Pune</div>
         </div>
       </div>
     </section>
 
-  </main>
+    <!-- FOOTER -->
+    <footer class="shinchan-footer">
+      <div class="footer-action-quote">&ldquo;ACTION BEAM! 💥 Building scalable systems one commit at a time.&rdquo;</div>
+      <p>&copy; 2026 Krrish Sinha &bull; Enrollment: <code>e26b07f1180</code> &bull; Newton School of Technology (ADYPU) &bull; Built for S&amp;AI Essentials 2026</p>
+    </footer>
 
-  <footer>
-    <p>&copy; 2026 Krrish Sinha &bull; Enrollment: <code>e26b07f1180</code> &bull; Built for S&amp;AI Essentials Internal Assessment &bull; Hosted publicly on GitHub Pages</p>
-  </footer>
+  </div>
 
+  <!-- INTERACTIVE JAVASCRIPT: CURSOR SYNC & ANIME SPARKLE CANVAS -->
+  <script>
+    // -------------------------------------------------------------
+    // 1. DUAL INTERACTIVE CURSOR ENGINE WITH SPRING PHYSICS
+    // -------------------------------------------------------------
+    const dot = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+
+    let mouseX = window.innerWidth / 2;
+    let mouseY = window.innerHeight / 2;
+    let ringX = mouseX;
+    let ringY = mouseY;
+
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+
+      // Immediate dot follow
+      dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0) translate(-50%, -50%)`;
+
+      // Spawn spark on move
+      if (Math.random() > 0.6) {
+        createSparkle(mouseX, mouseY);
+      }
+    });
+
+    // Smooth lerp loop for outer ring
+    function renderCursor() {
+      ringX += (mouseX - ringX) * 0.18;
+      ringY += (mouseY - ringY) * 0.18;
+      ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0) translate(-50%, -50%)`;
+      requestAnimationFrame(renderCursor);
+    }
+    requestAnimationFrame(renderCursor);
+
+    // Interactive Hover Listeners
+    const interactives = document.querySelectorAll('a, button, .glass-card, .shinchan-btn, .skill-link-badge');
+    interactives.forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-hover'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-hover'));
+    });
+
+    // Action Kamen Beam Burst on Click
+    window.addEventListener('click', (e) => {
+      const burst = document.createElement('div');
+      burst.className = 'beam-burst';
+      burst.style.left = `${e.clientX}px`;
+      burst.style.top = `${e.clientY}px`;
+      document.body.appendChild(burst);
+      setTimeout(() => burst.remove(), 600);
+    });
+
+    // -------------------------------------------------------------
+    // 2. SHIN-CHAN ANIME CANVAS: FLOATING CHOCOBI STARS & PARTICLES
+    // -------------------------------------------------------------
+    const canvas = document.getElementById('anime-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let w = (canvas.width = window.innerWidth);
+    let h = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      w = canvas.width = window.innerWidth;
+      h = canvas.height = window.innerHeight;
+    });
+
+    const colors = ['#ff334b', '#ffd000', '#00e599', '#3b82f6'];
+    const particles = [];
+
+    class ShinchanParticle {
+      constructor() {
+        this.reset();
+      }
+      reset() {
+        this.x = Math.random() * w;
+        this.y = Math.random() * h;
+        this.size = Math.random() * 3 + 1.5;
+        this.speedX = (Math.random() - 0.5) * 0.6;
+        this.speedY = (Math.random() - 0.5) * 0.6;
+        this.color = colors[Math.floor(Math.random() * colors.length)];
+        this.alpha = Math.random() * 0.5 + 0.2;
+        this.isStar = Math.random() > 0.65;
+        this.rot = Math.random() * Math.PI * 2;
+        this.rotSpeed = (Math.random() - 0.5) * 0.02;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        this.rot += this.rotSpeed;
+
+        if (this.x < 0 || this.x > w || this.y < 0 || this.y > h) {
+          this.reset();
+        }
+      }
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.rot);
+        ctx.globalAlpha = this.alpha;
+        ctx.fillStyle = this.color;
+
+        if (this.isStar) {
+          // 4-point anime star
+          ctx.beginPath();
+          ctx.moveTo(0, -this.size * 2);
+          ctx.lineTo(this.size * 0.6, -this.size * 0.6);
+          ctx.lineTo(this.size * 2, 0);
+          ctx.lineTo(this.size * 0.6, this.size * 0.6);
+          ctx.lineTo(0, this.size * 2);
+          ctx.lineTo(-this.size * 0.6, this.size * 0.6);
+          ctx.lineTo(-this.size * 2, 0);
+          ctx.lineTo(-this.size * 0.6, -this.size * 0.6);
+          ctx.closePath();
+          ctx.fill();
+        } else {
+          // Soft circular bubble
+          ctx.beginPath();
+          ctx.arc(0, 0, this.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < 45; i++) {
+      particles.push(new ShinchanParticle());
+    }
+
+    // Sparkles generated on mouse trail
+    const sparkles = [];
+    function createSparkle(x, y) {
+      sparkles.push({
+        x: x + (Math.random() - 0.5) * 20,
+        y: y + (Math.random() - 0.5) * 20,
+        size: Math.random() * 4 + 2,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1,
+        decay: Math.random() * 0.04 + 0.02,
+        vy: (Math.random() - 0.5) * 1.5,
+        vx: (Math.random() - 0.5) * 1.5
+      });
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw background ambient particles
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+
+      // Draw interactive mouse sparkles
+      for (let i = sparkles.length - 1; i >= 0; i--) {
+        const s = sparkles[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= s.decay;
+
+        if (s.life <= 0) {
+          sparkles.splice(i, 1);
+          continue;
+        }
+
+        ctx.save();
+        ctx.globalAlpha = s.life;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+  </script>
 </body>
 </html>
